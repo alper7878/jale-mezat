@@ -1,0 +1,4 @@
+{
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }],
+  "functions": { "api/ig-paylas.js": { "maxDuration": 60 } }
+}

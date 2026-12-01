@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5257">
+<title>Jale Mezat</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --tq:#0f5257; --tq2:#13706f; --sage:#dfe9e1; --sage2:#c7d8cb; --ink:#1d2b2a; --mut:#5b6b69;
+  --bg:#f4f7f3; --card:#fff; --red:#b4493c; --gold:#b98a2e; --ok:#2f7a4d; --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--tq);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1;letter-spacing:.3px}
+header small{opacity:.75;font-size:12px}
+main{padding:14px 14px 96px;max-width:640px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--sage2);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button b{font-size:20px;font-weight:400;line-height:1}
+nav button.on{color:var(--tq);font-weight:600}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{font-size:18px;margin:4px 0 12px}
+h3{font-size:15px;margin:14px 0 8px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--sage2);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:12px 14px;font:inherit;font-weight:600;background:var(--tq);color:#fff;width:100%;margin-top:10px;text-decoration:none}
+.btn.alt{background:var(--sage);color:var(--tq)}
+.btn.ghost{background:none;color:var(--tq);border:1px solid var(--sage2)}
+.btn.red{background:#f4e3e0;color:var(--red)}
+.btn.sm{padding:8px 10px;font-size:14px;margin-top:6px;width:auto}
+.btns{display:flex;flex-wrap:wrap;gap:6px}.btns .btn{flex:1 1 30%}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
+.chip{flex:none;border:1px solid var(--sage2);background:#fff;border-radius:99px;padding:7px 12px;font-size:14px;color:var(--ink)}
+.chip.on{background:var(--tq);color:#fff;border-color:var(--tq)}
+.prev{margin-top:10px;border-radius:12px;overflow:hidden;background:var(--sage);display:none}
+.prev img{width:100%;display:block;max-height:360px;object-fit:contain}
+.ok{background:#e4f1e8;color:var(--ok);padding:9px 12px;border-radius:10px;font-size:14px;margin-top:8px}
+.item{display:flex;gap:12px}
+.item .ph{width:92px;height:116px;flex:none;border-radius:10px;background:var(--sage) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12px;text-align:center}
+.item .info{flex:1;min-width:0}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--tq);font-size:14px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;margin-left:4px;vertical-align:middle}
+.b-satista{background:var(--sage);color:var(--tq)}
+.b-satildi{background:#f6ecd6;color:var(--gold)}
+.b-cekildi{background:#eee;color:#777}
+.meta{font-size:13px;color:var(--mut);margin-top:2px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat div{background:var(--sage);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:20px;color:var(--tq)}
+.stat span{font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 4px;border-bottom:1px solid var(--sage)}
+#banner{display:none;position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:9;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#banner .btn{margin:0;width:auto;background:#fff;color:var(--ink);padding:8px 14px}
+dialog{border:0;border-radius:18px;padding:0;width:min(96vw,560px);max-height:92vh}
+dialog::backdrop{background:rgba(10,30,30,.55)}
+.dlg{padding:16px;overflow:auto;max-height:92vh}
+.dlg h2{display:flex;align-items:center}.dlg h2 span{flex:1}
+.x{border:0;background:var(--sage);border-radius:99px;width:34px;height:34px;font-size:18px;color:var(--tq)}
+canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp img{width:100%;border-radius:10px;aspect-ratio:4/5;object-fit:cover;background:var(--sage)}
+.cmp p{margin:4px 0 0;font-size:12px;color:var(--mut);text-align:center}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--tq);color:#fff;padding:10px 16px;border-radius:99px;z-index:20;font-size:14px;display:none;max-width:90vw;text-align:center}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Jale Mezat</h1><small id="ver"></small></header>
+<main>
+  <!-- ÜRÜN EKLE -->
+  <section id="v-ekle" class="view">
+    <div class="card">
+      <h2 id="ekleBaslik">Yeni ürün</h2>
+      <div class="row">
+        <button class="btn" id="kameraBtn">📷 Kamerayla çek</button>
+        <button class="btn alt" id="galeriBtn">🖼️ Galeriden seç</button>
+      </div>
+      <input type="file" id="kameraIn" accept="image/*" capture="environment" class="hidden">
+      <input type="file" id="galeriIn" accept="image/*" class="hidden">
+      <div class="prev" id="prev"><img id="prevImg" alt=""></div>
+      <p class="hint" id="prevNot">Fotoğraf isteğe bağlı, sonra da eklenebilir.</p>
+
+      <label>Ürün türü</label>
+      <div class="chips" id="turChips"></div>
+      <label>Ürün adı *</label>
+      <input id="fAd" placeholder="ör. Çiçekli yazlık elbise">
+      <div class="row">
+        <div><label id="olcuLbl">Beden</label><input id="fOlcu" placeholder=""></div>
+        <div><label>Açılış fiyatı (TL)</label><input id="fFiyat" inputmode="numeric" placeholder="isteğe bağlı"></div>
+      </div>
+      <label>Not (kartta gösterilebilir)</label>
+      <input id="fNot" placeholder="ör. Bu akşam mezatta · Etiketli, hiç giyilmedi">
+      <label>Kusur / durum (isteğe bağlı)</label>
+      <input id="fKusur" placeholder="ör. Etekte küçük iz var">
+      <button class="btn" id="kaydetBtn">Askılığa kaydet</button>
+      <button class="btn ghost hidden" id="vazgecBtn">Düzenlemeyi bırak</button>
+    </div>
+  </section>
+
+  <!-- ASKILIK -->
+  <section id="v-askilik" class="view hidden">
+    <div class="chips" id="durumChips"></div>
+    <input id="ara" placeholder="Ara: kod, ad, alıcı…" style="margin-bottom:10px">
+    <div id="liste"></div>
+  </section>
+
+  <!-- SATIŞ DEFTERİ -->
+  <section id="v-defter" class="view hidden">
+    <div class="card"><h2>Satış defteri</h2><div class="stat" id="ozet"></div>
+      <button class="btn alt" id="csvBtn">Satış listesini indir (Excel)</button></div>
+    <div id="satislar"></div>
+  </section>
+
+  <!-- AYARLAR / YEDEK -->
+  <section id="v-yedek" class="view hidden">
+    <div class="card">
+      <h2>Instagram</h2>
+      <div class="meta" id="igDurum">Bağlı değil</div>
+      <button class="btn" id="igBaglan">Instagram’a bağlan</button>
+      <button class="btn ghost hidden" id="igKopar">Bağlantıyı kaldır</button>
+      <p class="hint">Bağlanınca görseller tek dokunuşla hikâyeye ya da gönderi olarak gider. “Paylaş” yolu yedek olarak her zaman durur.</p>
+      <h3>Gönderi açıklaması</h3>
+      <label>Canlı yayın zamanı</label><input id="ayYayin" placeholder="ör. Bu akşam 21:00 canlı mezatta">
+      <label>Etiketler</label><input id="ayEtiket" placeholder="#mezat #ikinciel #vintage">
+      <button class="btn alt" id="ayKaydet">Kaydet</button>
+    </div>
+    <div class="card">
+      <h2>Yedek</h2>
+      <p class="hint" style="margin-top:0">Ürünler ve fotoğraflar yalnızca bu telefonda duruyor. Haftada bir yedek indirin; yedeği WhatsApp'ta kendinize ya da Google Drive'a gönderebilirsiniz.</p>
+      <div class="meta" id="yedekBilgi"></div>
+      <button class="btn" id="yedekAl">⬇️ Yedek indir</button>
+      <button class="btn alt" id="yedekPaylas">📤 Yedeği paylaş (WhatsApp / Drive)</button>
+      <button class="btn ghost" id="yedekYukleBtn">Yedekten geri yükle</button>
+      <input type="file" id="yedekIn" accept=".json,application/json" class="hidden">
+    </div>
+    <div class="card">
+      <h2>Telefonda kurulum</h2>
+      <p class="hint" style="margin-top:0">Chrome'da sağ üstteki <b>⋮</b> → <b>Ana ekrana ekle</b>. Sonra Jale Mezat simgesinden açın.</p>
+      <div class="meta" id="depoBilgi"></div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-v="ekle" class="on"><b>＋</b>Ürün ekle</button>
+  <button data-v="askilik"><b>👗</b>Askılık</button>
+  <button data-v="defter"><b>📒</b>Satışlar</button>
+  <button data-v="yedek"><b>⚙️</b>Ayarlar</button>
+</nav>
+
+<div id="banner"><span style="flex:1">Yeni sürüm hazır</span><button class="btn" onclick="location.reload()">Güncelle</button></div>
+<div class="toast" id="toast"></div>
+
+<!-- KART DİYALOĞU -->
+<dialog id="dKart"><div class="dlg">
+  <h2><span>Instagram görseli</span><button class="x" data-close>✕</button></h2>
+  <div class="code" id="kKod"></div>
+  <h3>Paylaşım yeri</h3>
+  <div class="chips" id="kFormat"></div>
+  <h3>Görünüm</h3>
+  <div class="chips" id="kGorunum"></div>
+  <h3>Yazı</h3>
+  <div class="chips" id="kYazi"></div>
+  <input id="kNot" placeholder="Kartta yazacak not" style="margin-bottom:8px">
+  <canvas class="out" id="kCanvas"></canvas>
+  <div id="kAcikKutu"><label>Gönderi açıklaması</label><textarea id="kAciklama" style="min-height:110px"></textarea></div>
+  <button class="btn" id="kOto" style="background:linear-gradient(90deg,#c13584,#e1306c,#f77737)">🚀 Otomatik gönder</button>
+  <div class="btns">
+    <button class="btn alt" id="kPaylas">Paylaş (Instagram’ı aç)</button>
+    <button class="btn ghost" id="kIndir">İndir</button>
+  </div>
+  <p class="hint" id="kIpucu"></p>
+</div></dialog>
+
+<!-- SATILDI DİYALOĞU -->
+<dialog id="dSat"><div class="dlg">
+  <h2><span>Satıldı</span><button class="x" data-close>✕</button></h2>
+  <div class="code" id="sKod"></div>
+  <label>Alıcının Instagram adı</label><input id="sAlici" placeholder="@kullanici">
+  <label>Son teklif (TL)</label><input id="sFiyat" inputmode="numeric">
+  <label>Telefon / adres notu (isteğe bağlı)</label><textarea id="sAdres"></textarea>
+  <button class="btn" id="sKaydet">Satışı kaydet</button>
+</div></dialog>
+
+<!-- CHATGPT SAHNESİ -->
+<dialog id="dSahne"><div class="dlg">
+  <h2><span>ChatGPT sahnesi</span><button class="x" data-close>✕</button></h2>
+  <div class="code" id="cKod"></div>
+  <h3>Sahne</h3>
+  <div class="chips" id="cSahne"></div>
+  <label>Tarif (ChatGPT'ye yapıştırılacak)</label>
+  <textarea id="cTarif" style="min-height:130px"></textarea>
+  <div class="btns">
+    <button class="btn alt" id="cKopya">1 · Tarifi kopyala</button>
+    <button class="btn alt" id="cFoto">2 · Fotoğrafı paylaş/indir</button>
+  </div>
+  <a class="btn" id="cAc" href="https://chatgpt.com/" target="_blank" rel="noopener">3 · ChatGPT'yi aç</a>
+  <p class="hint">ChatGPT'de fotoğrafı ekleyip tarifi yapıştırın. Çıkan görseli telefona kaydedin, sonra aşağıdan bu ürüne ekleyin.</p>
+  <button class="btn ghost" id="cEkleBtn">4 · Hazır görseli bu ürüne ekle</button>
+  <input type="file" id="cEkleIn" accept="image/*" class="hidden">
+  <div class="cmp hidden" id="cCmp"><div><img id="cOrj"><p>Orijinal</p></div><div><img id="cYeni"><p>ChatGPT sahnesi</p></div></div>
+  <p class="hint">Desen, renk ve kusurları orijinalle karşılaştırın; yapay görsel ayrıntıları değiştirebilir.</p>
+</div></dialog>
+
+<script>
+const SURUM = "1.1.0";
+document.getElementById('ver').textContent = 'v' + SURUM;
+
+/* ---------- Tanımlar ---------- */
+const TURLER = [
+  {k:'GIY', ad:'Giyim', olcu:'Beden', ph:'ör. 38 / M'},
+  {k:'AYK', ad:'Ayakkabı', olcu:'Numara', ph:'ör. 38'},
+  {k:'KOL', ad:'Kolye', olcu:'Uzunluk', ph:'ör. 45 cm'},
+  {k:'BIL', ad:'Bileklik', olcu:'Ölçü', ph:'ör. 17 cm'},
+  {k:'TAK', ad:'Diğer takı', olcu:'Ölçü', ph:'ör. yüzük 16 numara'},
+  {k:'SOF', ad:'Sofra & mutfak', olcu:'Ölçü / parça', ph:'ör. 6 kişilik, 24 parça'},
+  {k:'SUS', ad:'Süs eşyası', olcu:'Ölçü', ph:'ör. 30 cm'},
+  {k:'DGR', ad:'Diğer', olcu:'Ölçü', ph:''},
+];
+const turBul = k => TURLER.find(t=>t.k===k) || TURLER[TURLER.length-1];
+const DURUM = {satista:'Satışta', satildi:'Satıldı', cekildi:'Satıştan çekildi'};
+const TL = n => (n||n===0) && n!=='' ? Number(n).toLocaleString('tr-TR')+' TL' : '';
+
+/* ---------- IndexedDB ---------- */
+let db;
+function dbAc(){return new Promise((res,rej)=>{const r=indexedDB.open('jale-mezat',1);
+  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('urunler',{keyPath:'id'});d.createObjectStore('ayar',{keyPath:'k'});};
+  r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error);});}
+function tx(store,mode,fn){return new Promise((res,rej)=>{const t=db.transaction(store,mode);const s=t.objectStore(store);let out;const q=fn(s);if(q)q.onsuccess=()=>out=q.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);});}
+const hepsi=()=>tx('urunler','readonly',s=>s.getAll());
+const getir=id=>tx('urunler','readonly',s=>s.get(id));
+const yaz=u=>tx('urunler','readwrite',s=>s.put(u));
+const ayarGet=async k=>((await tx('ayar','readonly',s=>s.get(k)))||{}).v;
+const ayarSet=(k,v)=>tx('ayar','readwrite',s=>s.put({k,v}));
+
+/* ---------- Yardımcılar ---------- */
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600);}
+function dosyaOku(f){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);});}
+function resimYukle(src){return new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src;});}
+async function kucult(dataUrl,max=1600){const im=await resimYukle(dataUrl);const sc=Math.min(1,max/Math.max(im.width,im.height));
+  const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86);}
+function dataUrlBlob(d){const [h,b]=d.split(',');const m=h.match(/:(.*?);/)[1];const s=atob(b);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:m});}
+function indir(blob,ad){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);}
+async function paylas(blob,ad,metin){const f=new File([blob],ad,{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:metin||''});return true}catch(e){if(e.name==='AbortError')return true}}
+  indir(blob,ad);toast('İndirildi. Instagram’dan galeriden seçin.');return false;}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---------- Gezinme ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>git(b.dataset.v));
+function git(v){document.querySelectorAll('.view').forEach(s=>s.classList.add('hidden'));$('v-'+v).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='askilik')listeCiz(); if(v==='defter')defterCiz(); if(v==='yedek'){yedekBilgi();igAyarCiz();} scrollTo(0,0);}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ---------- Ürün ekle ---------- */
+let secTur='GIY', yeniFoto=null, duzenId=null;
+function turChipCiz(){$('turChips').innerHTML=TURLER.map(t=>`<button class="chip ${t.k===secTur?'on':''}" data-k="${t.k}">${t.ad}</button>`).join('');
+  $('turChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{secTur=c.dataset.k;turChipCiz();});
+  const t=turBul(secTur);$('olcuLbl').textContent=t.olcu;$('fOlcu').placeholder=t.ph;}
+turChipCiz();
+$('kameraBtn').onclick=()=>$('kameraIn').click();
+$('galeriBtn').onclick=()=>$('galeriIn').click();
+async function fotoAl(e){const f=e.target.files[0];e.target.value='';if(!f)return;
+  $('prevNot').textContent='Fotoğraf hazırlanıyor…';
+  try{yeniFoto=await kucult(await dosyaOku(f));$('prevImg').src=yeniFoto;$('prev').style.display='block';
+    $('prevNot').innerHTML='✓ Fotoğraf alındı. Ürün adını yazıp <b>Fotoğraflı ürünü kaydet</b>’e dokunun.';
+    $('kaydetBtn').textContent=duzenId?'Değişiklikleri kaydet':'Fotoğraflı ürünü askılığa kaydet';$('fAd').focus();}
+  catch(err){$('prevNot').textContent='Fotoğraf açılamadı, tekrar deneyin.';}}
+$('kameraIn').onchange=fotoAl;$('galeriIn').onchange=fotoAl;
+
+async function yeniKod(tur){const say=(await ayarGet('sayac_'+tur)||0)+1;await ayarSet('sayac_'+tur,say);return `J-${tur}-${String(say).padStart(3,'0')}`;}
+
+$('kaydetBtn').onclick=async()=>{
+  const ad=$('fAd').value.trim();if(!ad){toast('Ürün adını yazın');$('fAd').focus();return;}
+  const fiyat=$('fFiyat').value.replace(/[^0-9]/g,'');
+  let u;
+  if(duzenId){u=await getir(duzenId);if(u.tur!==secTur){u.kod=await yeniKod(secTur);u.tur=secTur;}}
+  else{u={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),kod:await yeniKod(secTur),tur:secTur,durum:'satista',tarih:Date.now()};}
+  Object.assign(u,{ad,olcu:$('fOlcu').value.trim(),fiyat,not:$('fNot').value.trim(),kusur:$('fKusur').value.trim()});
+  if(yeniFoto)u.foto=yeniFoto;
+  await yaz(u);sonKaydedilen=u.id;
+  formTemizle();toast((u.foto?'📷 Fotoğrafla birlikte kaydedildi: ':'Kaydedildi: ')+u.kod);git('askilik');
+};
+let sonKaydedilen=null;
+function formTemizle(){['fAd','fOlcu','fFiyat','fNot','fKusur'].forEach(i=>$(i).value='');yeniFoto=null;duzenId=null;
+  $('prev').style.display='none';$('prevNot').textContent='Fotoğraf isteğe bağlı, sonra da eklenebilir.';
+  $('kaydetBtn').textContent='Askılığa kaydet';$('ekleBaslik').textContent='Yeni ürün';$('vazgecBtn').classList.add('hidden');}
+$('vazgecBtn').onclick=()=>{formTemizle();git('askilik');};
+async function duzenle(id){const u=await getir(id);duzenId=id;secTur=u.tur;turChipCiz();
+  $('fAd').value=u.ad||'';$('fOlcu').value=u.olcu||'';$('fFiyat').value=u.fiyat||'';$('fNot').value=u.not||'';$('fKusur').value=u.kusur||'';
+  if(u.foto){$('prevImg').src=u.foto;$('prev').style.display='block';$('prevNot').textContent='Fotoğrafı değiştirmek için kamera ya da galeri düğmesine dokunun.';}
+  $('ekleBaslik').textContent='Düzenle · '+u.kod;$('kaydetBtn').textContent='Değişiklikleri kaydet';$('vazgecBtn').classList.remove('hidden');git('ekle');}
+
+/* ---------- Askılık ---------- */
+let filtre='satista';
+function durumChipCiz(liste){const say=k=>liste.filter(u=>k==='hepsi'||u.durum===k).length;
+  $('durumChips').innerHTML=[['satista','Satışta'],['satildi','Satıldı'],['cekildi','Çekilen'],['hepsi','Hepsi']]
+   .map(([k,a])=>`<button class="chip ${filtre===k?'on':''}" data-k="${k}">${a} (${say(k)})</button>`).join('');
+  $('durumChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filtre=c.dataset.k;listeCiz();});}
+$('ara').oninput=()=>listeCiz();
+async function listeCiz(){
+  const tum=(await hepsi()).sort((a,b)=>b.tarih-a.tarih);durumChipCiz(tum);
+  const q=$('ara').value.trim().toLocaleLowerCase('tr');
+  let l=tum.filter(u=>filtre==='hepsi'||u.durum===filtre);
+  if(q)l=l.filter(u=>[u.kod,u.ad,u.alici,u.not].join(' ').toLocaleLowerCase('tr').includes(q));
+  if(sonKaydedilen){const i=l.findIndex(u=>u.id===sonKaydedilen);if(i>0)l.unshift(l.splice(i,1)[0]);}
+  if(!l.length){$('liste').innerHTML=`<div class="empty">Bu listede ürün yok.<br><button class="btn sm" onclick="git('ekle')">＋ Ürün ekle</button></div>`;return;}
+  $('liste').innerHTML=l.map(u=>{const t=turBul(u.tur);const img=u.sahne||u.foto;
+    return `<div class="card"><div class="item">
+      <div class="ph" style="${img?`background-image:url(${img})`:''}">${img?'':'Fotoğraf yok'}</div>
+      <div class="info">
+        <div><span class="code">${u.kod}</span><span class="badge b-${u.durum}">${DURUM[u.durum]}</span></div>
+        <div style="font-weight:600;margin-top:2px">${esc(u.ad)}</div>
+        <div class="meta">${t.ad}${u.olcu?' · '+esc(u.olcu):''}${u.fiyat?' · Açılış '+TL(u.fiyat):''}</div>
+        ${u.paylasim&&u.paylasim.length?`<div class="meta">📣 ${paylasimOzet(u)}</div>`:''}
+        ${u.durum==='satildi'?`<div class="meta">🛍️ ${esc(u.alici||'')} · <b>${TL(u.satisFiyat)}</b></div>`:''}
+        ${u.id===sonKaydedilen&&u.foto?`<div class="ok">✓ Fotoğraf bu ürünle birlikte kaydedildi.</div>`:''}
+      </div></div>
+      <div class="btns" style="margin-top:6px">
+        ${img?`<button class="btn sm" onclick="kartAc('${u.id}')">📸 Instagram görseli</button>
+               <button class="btn sm alt" onclick="sahneAc('${u.id}')">✨ ChatGPT sahnesi</button>`:
+              `<button class="btn sm alt" onclick="duzenle('${u.id}')">📷 Fotoğraf ekle</button>`}
+        ${u.durum==='satista'?`<button class="btn sm" style="background:var(--gold)" onclick="satAc('${u.id}')">✓ Satıldı</button>
+           <button class="btn sm ghost" onclick="durumYap('${u.id}','cekildi')">Satıştan çek</button>`:''}
+        ${u.durum==='cekildi'?`<button class="btn sm alt" onclick="durumYap('${u.id}','satista')">Yeniden satışa koy</button>`:''}
+        ${u.durum==='satildi'?`<button class="btn sm ghost" onclick="durumYap('${u.id}','satista')">Satışı geri al</button>`:''}
+        <button class="btn sm ghost" onclick="duzenle('${u.id}')">Düzenle</button>
+      </div></div>`;}).join('');
+  sonKaydedilen=null;
+}
+async function durumYap(id,d){const u=await getir(id);u.durum=d;if(d==='satista'){delete u.alici;delete u.satisFiyat;delete u.satisTarih;}
+  await yaz(u);toast(u.kod+' · '+DURUM[d]);listeCiz();}
+
+/* ---------- Satıldı ---------- */
+let satId=null;
+async function satAc(id){satId=id;const u=await getir(id);$('sKod').textContent=u.kod+' · '+u.ad;$('sAlici').value='';$('sFiyat').value=u.fiyat||'';$('sAdres').value='';$('dSat').showModal();}
+$('sKaydet').onclick=async()=>{const u=await getir(satId);let a=$('sAlici').value.trim();if(a&&!a.startsWith('@'))a='@'+a;
+  Object.assign(u,{durum:'satildi',alici:a,satisFiyat:$('sFiyat').value.replace(/[^0-9]/g,''),adres:$('sAdres').value.trim(),satisTarih:Date.now(),odendi:false,kargo:false});
+  await yaz(u);$('dSat').close();toast('Satış kaydedildi: '+u.kod);listeCiz();};
+
+/* ---------- Satış defteri ---------- */
+async function defterCiz(){
+  const tum=await hepsi();const s=tum.filter(u=>u.durum==='satildi').sort((a,b)=>b.satisTarih-a.satisTarih);
+  const top=s.reduce((t,u)=>t+Number(u.satisFiyat||0),0);const bek=s.filter(u=>!u.odendi).reduce((t,u)=>t+Number(u.satisFiyat||0),0);
+  const gost=tum.filter(u=>u.durum!=='cekildi').length;
+  $('ozet').innerHTML=`<div><b>${s.length}</b><span>Satılan ürün</span></div><div><b>${gost?Math.round(s.length/gost*100):0}%</b><span>Satış oranı</span></div>
+    <div><b>${TL(top)||'0 TL'}</b><span>Toplam satış</span></div><div><b>${TL(bek)||'0 TL'}</b><span>Ödemesi beklenen</span></div>`;
+  if(!s.length){$('satislar').innerHTML='<div class="empty">Henüz satış yok.</div>';return;}
+  $('satislar').innerHTML=s.map(u=>`<div class="card">
+    <div><span class="code">${u.kod}</span> · ${esc(u.ad)}</div>
+    <div class="meta">${new Date(u.satisTarih).toLocaleDateString('tr-TR')} · ${esc(u.alici||'—')} · <b>${TL(u.satisFiyat)}</b></div>
+    ${u.adres?`<div class="meta">📍 ${esc(u.adres)}</div>`:''}
+    <div class="btns"><button class="btn sm ${u.odendi?'':'ghost'}" onclick="isaret('${u.id}','odendi')">${u.odendi?'✓ Ödendi':'Ödeme bekleniyor'}</button>
+    <button class="btn sm ${u.kargo?'':'ghost'}" onclick="isaret('${u.id}','kargo')">${u.kargo?'✓ Kargolandı':'Kargoya verilmedi'}</button></div></div>`).join('');
+}
+async function isaret(id,k){const u=await getir(id);u[k]=!u[k];await yaz(u);defterCiz();}
+$('csvBtn').onclick=async()=>{const s=(await hepsi()).filter(u=>u.durum==='satildi');
+  const r=[['Kod','Ürün','Tür','Ölçü','Açılış','Satış','Alıcı','Tarih','Ödendi','Kargo','Not']].concat(s.map(u=>[u.kod,u.ad,turBul(u.tur).ad,u.olcu,u.fiyat,u.satisFiyat,u.alici,new Date(u.satisTarih).toLocaleDateString('tr-TR'),u.odendi?'Evet':'Hayır',u.kargo?'Evet':'Hayır',u.adres]));
+  const csv=String.fromCharCode(65279)+r.map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join(String.fromCharCode(13,10));
+  indir(new Blob([csv],{type:'text/csv'}),'jale-mezat-satislar.csv');};
+
+/* ---------- Instagram görseli ---------- */
+const FORMATLAR=[{k:'post',ad:'Gönderi (4:5)',w:1080,h:1350},{k:'story',ad:'Hikâye (9:16)',w:1080,h:1920},{k:'kare',ad:'Kare (1:1)',w:1080,h:1080}];
+const YAZILAR=[['yok','Yazısız'],['fiyat','Sadece fiyat'],['not','Sadece not'],['fiyatnot','Fiyat ve not'],['detay','Ayrıntılı kart']];
+let K={id:null,format:'post',gorunum:'studyo',yazi:'yok'};
+function chipSet(el,arr,val,fn){el.innerHTML=arr.map(([k,a])=>`<button class="chip ${k===val?'on':''}" data-k="${k}">${a}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>fn(c.dataset.k));}
+async function kartAc(id){K.id=id;const u=await getir(id);$('kKod').textContent=u.kod+' · '+u.ad;$('kNot').value=u.not||'';
+  K.yazi='yok';K.gorunum=u.sahne?'sahne':'studyo';$('kAciklama').value=await aciklamaYap(u);await kartCiz();$('dKart').showModal();}
+async function kartCiz(){
+  const u=await getir(K.id);
+  chipSet($('kFormat'),FORMATLAR.map(f=>[f.k,f.ad]),K.format,k=>{K.format=k;kartCiz()});
+  const gor=[['orijinal','Orijinal'],['studyo','Stüdyo']];if(u.sahne)gor.push(['sahne','ChatGPT sahnesi']);
+  chipSet($('kGorunum'),gor,K.gorunum,k=>{K.gorunum=k;kartCiz()});
+  chipSet($('kYazi'),YAZILAR,K.yazi,k=>{K.yazi=k;kartCiz()});
+  $('kNot').classList.toggle('hidden',!['not','fiyatnot','detay'].includes(K.yazi));
+  const F=FORMATLAR.find(f=>f.k===K.format);const c=$('kCanvas');c.width=F.w;c.height=F.h;const g=c.getContext('2d');
+  const src=K.gorunum==='sahne'?u.sahne:u.foto;const im=await resimYukle(src);
+  const yaziVar=K.yazi!=='yok';const story=K.format==='story';
+  if(K.gorunum==='orijinal'||K.gorunum==='sahne'){
+    // tam kaplama (cover)
+    const s=Math.max(F.w/im.width,F.h/im.height);const w=im.width*s,h=im.height*s;g.drawImage(im,(F.w-w)/2,(F.h-h)/2,w,h);
+  }else{
+    // Stüdyo: bulanık arka plan + aydınlatılmış ürün, kırpmadan
+    const s=Math.max(F.w/im.width,F.h/im.height);g.filter='blur(40px) brightness(1.15) saturate(.7)';
+    g.drawImage(im,(F.w-im.width*s)/2,(F.h-im.height*s)/2,im.width*s,im.height*s);g.filter='none';
+    g.fillStyle='rgba(244,247,243,.55)';g.fillRect(0,0,F.w,F.h);
+    const ust=story?220:60, alt=yaziVar?(story?640:330):(story?220:60), yan=60;
+    const aw=F.w-yan*2, ah=F.h-ust-alt;const s2=Math.min(aw/im.width,ah/im.height);const w=im.width*s2,h=im.height*s2;
+    const x=(F.w-w)/2,y=ust+(ah-h)/2;
+    g.save();g.shadowColor='rgba(0,0,0,.22)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#fff';
+    yuvarlak(g,x-14,y-14,w+28,h+28,26);g.fill();g.restore();
+    g.save();yuvarlak(g,x,y,w,h,16);g.clip();g.filter=parlaklikFiltre(im);g.drawImage(im,x,y,w,h);g.filter='none';g.restore();
+  }
+  if(yaziVar)yaziCiz(g,F,u,story);
+  $('kAcikKutu').classList.toggle('hidden',story);
+  otoDugme();
+  $('kIpucu').innerHTML=story?'Paylaş → listeden <b>Instagram Hikâyeler</b>’i seçin.':'Paylaş → listeden <b>Instagram Akış</b>’ı seçin. Görünmezse İndir’e dokunup Instagram’dan galeriden seçin.';
+}
+function parlaklikFiltre(im){try{const c=document.createElement('canvas');c.width=40;c.height=40;const g=c.getContext('2d');g.drawImage(im,0,0,40,40);
+  const d=g.getImageData(0,0,40,40).data;let t=0;for(let i=0;i<d.length;i+=4)t+=(d[i]*.3+d[i+1]*.59+d[i+2]*.11);const ort=t/(d.length/4);
+  const b=Math.min(1.35,Math.max(1,140/ort));return `brightness(${b.toFixed(2)}) contrast(1.06) saturate(1.06)`;}catch(e){return 'brightness(1.08) contrast(1.05)';}}
+function yuvarlak(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function sar(g,t,max){const k=t.split(' ');const sat=[];let s='';for(const w of k){const d=s?s+' '+w:w;if(g.measureText(d).width>max&&s){sat.push(s);s=w}else s=d}if(s)sat.push(s);return sat;}
+function yaziCiz(g,F,u,story){
+  const not=$('kNot').value.trim();const fiyat=u.fiyat?TL(u.fiyat):'';
+  const satirlar=[];
+  if(K.yazi==='fiyat'&&fiyat)satirlar.push({t:fiyat,b:true});
+  if(K.yazi==='not'&&not)satirlar.push({t:not});
+  if(K.yazi==='fiyatnot'){if(fiyat)satirlar.push({t:fiyat,b:true});if(not)satirlar.push({t:not});}
+  if(K.yazi==='detay'){satirlar.push({t:u.ad,b:true});const o=[];if(u.olcu)o.push(turBul(u.tur).olcu+': '+u.olcu);if(fiyat)o.push('Açılış '+fiyat);satirlar.push({t:o.join('  ·  ')});if(not)satirlar.push({t:not});}
+  if(!satirlar.length&&K.yazi!=='detay')return;
+  const pad=50,genis=F.w-pad*2-60;g.textBaseline='top';let hs=[];
+  for(const s of satirlar){g.font=`${s.b?'700':'500'} ${s.b?58:42}px system-ui,sans-serif`;const ls=sar(g,s.t,genis);ls.forEach(l=>hs.push({l,b:s.b}));}
+  const sh=hs.reduce((t,x)=>t+(x.b?72:54),0)+(K.yazi==='detay'?54:0)+48;
+  const y=F.h-(story?300:pad)-sh;
+  g.fillStyle='rgba(15,82,87,.92)';yuvarlak(g,pad,y,F.w-pad*2,sh,28);g.fill();
+  let cy=y+24;g.fillStyle='#fff';
+  if(K.yazi==='detay'){g.font='700 40px ui-monospace,Menlo,monospace';g.fillStyle='#cfe3d6';g.fillText(u.kod,pad+30,cy);cy+=54;g.fillStyle='#fff';}
+  for(const x of hs){g.font=`${x.b?'700':'500'} ${x.b?58:42}px system-ui,sans-serif`;g.fillText(x.l,pad+30,cy);cy+=x.b?72:54;}
+}
+$('kNot').oninput=()=>kartCiz();
+function kartBlob(){return new Promise(r=>$('kCanvas').toBlob(r,'image/jpeg',.92));}
+$('kPaylas').onclick=async()=>{const u=await getir(K.id);const b=await kartBlob();
+  if(K.format!=='story'){try{await navigator.clipboard.writeText($('kAciklama').value);toast('Açıklama kopyalandı · Instagram’da yapıştırın');}catch(e){}}
+  await paylas(b,u.kod+'-'+K.format+'.jpg','');};
+$('kOto').onclick=otoGonder;
+$('kIndir').onclick=async()=>{const u=await getir(K.id);indir(await kartBlob(),u.kod+'-'+K.format+'.jpg');toast('Galeriye indirildi');};
+
+/* ---------- ChatGPT sahnesi ---------- */
+const KORU='Ürünün rengini, desenini, kumaşını/malzemesini, boyunu ve varsa kullanım izlerini birebir koru; ürünü değiştirme, yeniden tasarlama. Gerçekçi bir fotoğraf olsun, yazı ekleme.';
+const SAHNELER=[
+  ['manken','Vitrin mankeninde','Bu fotoğraftaki kıyafeti, sade açık renkli bir butik vitrininde başsız, boş bir vitrin mankeninin üzerinde göster. Yumuşak gün ışığı, sade arka plan, dikey 4:5 kadraj.'],
+  ['masa','Işıklı masada','Bu fotoğraftaki eşyayı, açık renkli ahşap bir masanın üzerinde, yandan gelen yumuşak ışıkla, sade ve sıcak bir ev ortamında göster. Arka plan hafif bulanık, dikey 4:5 kadraj.'],
+  ['boyun','Boyunda kolye','Bu fotoğraftaki kolyeyi, sade krem rengi bir üst giymiş bir kadının boynunda göster. Yüz kadrajın dışında kalsın, yalnızca boyun ve omuzlar görünsün. Yumuşak ışık, dikey 4:5 kadraj.'],
+  ['parmak','Parmakta yüzük','Bu fotoğraftaki yüzüğü, bakımlı bir kadın elinin parmağında, sade açık renkli bir zemin önünde yakın planda göster. Yumuşak ışık, dikey 4:5 kadraj.'],
+  ['bilek','Bilekte bileklik','Bu fotoğraftaki bilekliği, bir kadının bileğinde, sade açık renkli bir zemin önünde yakın planda göster. Yumuşak ışık, dikey 4:5 kadraj.'],
+  ['ayakkabi','Vitrinde ayakkabı','Bu fotoğraftaki ayakkabıyı, sade bir butik rafında ya da açık renkli bir zeminde, yandan gelen yumuşak ışıkla göster. Dikey 4:5 kadraj.'],
+  ['kendi','Kendi tarifim',''],
+];
+const VARSAYILAN={GIY:'manken',SOF:'masa',SUS:'masa',KOL:'boyun',BIL:'bilek',TAK:'parmak',AYK:'ayakkabi',DGR:'masa'};
+let C={id:null,sahne:'manken'};
+async function sahneAc(id){C.id=id;const u=await getir(id);C.sahne=VARSAYILAN[u.tur]||'masa';$('cKod').textContent=u.kod+' · '+u.ad;sahneCiz(u);$('dSahne').showModal();}
+function sahneCiz(u){chipSet($('cSahne'),SAHNELER.map(s=>[s[0],s[1]]),C.sahne,k=>{C.sahne=k;sahneCiz(u)});
+  const s=SAHNELER.find(x=>x[0]===C.sahne);$('cTarif').value=s[0]==='kendi'?'':s[2]+' '+KORU;
+  $('cCmp').classList.toggle('hidden',!u.sahne);if(u.sahne){$('cOrj').src=u.foto;$('cYeni').src=u.sahne;}}
+$('cKopya').onclick=async()=>{try{await navigator.clipboard.writeText($('cTarif').value);toast('Tarif kopyalandı');}catch(e){$('cTarif').select();document.execCommand('copy');toast('Tarif kopyalandı');}};
+$('cFoto').onclick=async()=>{const u=await getir(C.id);await paylas(dataUrlBlob(u.foto),u.kod+'.jpg','');};
+$('cEkleBtn').onclick=()=>$('cEkleIn').click();
+$('cEkleIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=await getir(C.id);
+  u.sahne=await kucult(await dosyaOku(f));await yaz(u);sahneCiz(u);toast('Sahne görseli eklendi: '+u.kod);listeCiz();};
+
+/* ---------- Yedek ---------- */
+async function yedekVeri(){const urunler=await hepsi();const ayar=await tx('ayar','readonly',s=>s.getAll());
+  return {uygulama:'jale-mezat',surum:SURUM,tarih:new Date().toISOString(),urunler,ayar};}
+function yedekAdi(){return 'jale-mezat-yedek-'+new Date().toISOString().slice(0,10)+'.json';}
+$('yedekAl').onclick=async()=>{const v=await yedekVeri();indir(new Blob([JSON.stringify(v)],{type:'application/json'}),yedekAdi());await ayarSet('sonYedek',Date.now());yedekBilgi();toast('Yedek indirildi ('+v.urunler.length+' ürün)');};
+$('yedekPaylas').onclick=async()=>{const v=await yedekVeri();await paylas(new Blob([JSON.stringify(v)],{type:'application/json'}),yedekAdi(),'Jale Mezat yedeği');await ayarSet('sonYedek',Date.now());yedekBilgi();};
+$('yedekYukleBtn').onclick=()=>$('yedekIn').click();
+$('yedekIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const v=JSON.parse(await f.text());if(v.uygulama!=='jale-mezat')throw 0;
+    const mevcut=new Set((await hepsi()).map(u=>u.id));const yeni=v.urunler.filter(u=>!mevcut.has(u.id)).length;
+    if(!confirm(`Yedekte ${v.urunler.length} ürün var (${yeni} tanesi bu telefonda yok). Aynı ürünler yedektekiyle değiştirilecek, diğerleri korunacak. Devam?`))return;
+    for(const u of v.urunler)await yaz(u);
+    for(const a of v.ayar){if(a.k.startsWith('sayac_')){const m=await ayarGet(a.k)||0;await ayarSet(a.k,Math.max(m,a.v));}}
+    toast('Yedek yüklendi');yedekBilgi();}
+  catch(err){toast('Bu dosya Jale Mezat yedeği değil');}};
+async function yedekBilgi(){const n=(await hepsi()).length;const s=await ayarGet('sonYedek');
+  $('yedekBilgi').textContent=`${n} ürün kayıtlı · Son yedek: ${s?new Date(s).toLocaleDateString('tr-TR'):'henüz alınmadı'}`;
+  if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();const p=navigator.storage.persisted?await navigator.storage.persisted():false;
+    $('depoBilgi').textContent=`Kullanılan alan: ${(e.usage/1048576).toFixed(1)} MB${p?' · Kalıcı depolama açık':''}`;}}
+
+/* ---------- Instagram otomatik paylaşım ---------- */
+function paylasimOzet(u){const h=u.paylasim.filter(p=>p.tur==='STORY').length,g=u.paylasim.length-h;return [h?'Hikâye '+h:'',g?'Gönderi '+g:''].filter(Boolean).join(' · ');}
+async function aciklamaYap(u){const yayin=await ayarGet('yayin')||'',etiket=await ayarGet('etiket')||'';const t=turBul(u.tur);
+  return [u.kod+' · '+u.ad, u.olcu?t.olcu+': '+u.olcu:'', u.fiyat?'Açılış: '+TL(u.fiyat):'', u.not||'', u.kusur?'Not: '+u.kusur:'', yayin, etiket].filter(Boolean).join(String.fromCharCode(10));}
+async function otoDugme(){const ig=await ayarGet('ig');const b=$('kOto');
+  if(!ig){b.textContent='🔗 Otomatik gönderim için Instagram’ı bağla';return;}
+  b.textContent=K.format==='story'?'🚀 Hikâyeye otomatik gönder':'🚀 Gönderi olarak otomatik paylaş';}
+let gonderiliyor=false;
+async function otoGonder(){
+  if(gonderiliyor)return;const ig=await ayarGet('ig');
+  if(!ig){$('dKart').close();git('yedek');toast('Önce Instagram’a bağlanın');return;}
+  const story=K.format==='story';const tur=story?'STORY':'FEED';
+  if(!confirm('@'+ig.n+' hesabında '+(story?'HİKÂYE':'GÖNDERİ')+' olarak paylaşılsın mı?'))return;
+  gonderiliyor=true;const b=$('kOto');const eski=b.textContent;b.textContent='Gönderiliyor… (10–30 sn)';b.disabled=true;
+  try{
+    const gorsel=$('kCanvas').toDataURL('image/jpeg',.88);
+    const r=await fetch('/api/ig-paylas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({anahtar:ig.a,gorsel,tur,aciklama:story?'':$('kAciklama').value})});
+    const j=await r.json().catch(()=>({hata:'Sunucuya ulaşılamadı. İnternet bağlantısını kontrol edin.'}));
+    if(j.yeniAnahtar){ig.a=j.yeniAnahtar;ig.b=j.bitis;await ayarSet('ig',ig);}
+    if(j.kod===190){await ayarSet('ig',null);}
+    if(!j.tamam)throw new Error(j.hata||'Paylaşım olmadı');
+    const u=await getir(K.id);(u.paylasim=u.paylasim||[]).push({tur,tarih:Date.now(),link:j.link||null});await yaz(u);
+    toast('✓ '+(story?'Hikâyede':'Gönderide')+' paylaşıldı: '+u.kod);listeCiz();
+  }catch(e){alert(e.message+String.fromCharCode(10,10)+'Yedek yol: “Paylaş (Instagram’ı aç)” düğmesini kullanabilirsiniz.');}
+  finally{gonderiliyor=false;b.disabled=false;b.textContent=eski;otoDugme();}
+}
+async function igAyarCiz(){const ig=await ayarGet('ig');
+  $('igDurum').innerHTML=ig?('✓ Bağlı: <b>@'+esc(ig.n)+'</b>'+(ig.b?' · '+new Date(ig.b).toLocaleDateString('tr-TR')+' tarihine kadar (paylaştıkça uzar)':'')):'Bağlı değil';
+  $('igBaglan').textContent=ig?'Yeniden bağlan':'Instagram’a bağlan';$('igKopar').classList.toggle('hidden',!ig);
+  $('ayYayin').value=await ayarGet('yayin')||'';$('ayEtiket').value=await ayarGet('etiket')||'';}
+$('igBaglan').onclick=()=>{location.href='/api/ig-baglan';};
+$('igKopar').onclick=async()=>{if(!confirm('Instagram bağlantısı kaldırılsın mı?'))return;await ayarSet('ig',null);igAyarCiz();toast('Bağlantı kaldırıldı');};
+$('ayKaydet').onclick=async()=>{await ayarSet('yayin',$('ayYayin').value.trim());await ayarSet('etiket',$('ayEtiket').value.trim());toast('Kaydedildi');};
+async function hashOku(){const h=location.hash.slice(1);if(!h)return;const q=new URLSearchParams(h);
+  if(q.get('ig')){await ayarSet('ig',{a:q.get('ig'),n:q.get('n')||'',b:Number(q.get('b'))||0});history.replaceState(null,'',location.pathname);git('yedek');toast('✓ Instagram bağlandı: @'+(q.get('n')||''));}
+  else if(q.get('ig-hata')){history.replaceState(null,'',location.pathname);git('yedek');
+    const m=q.get('ig-hata');alert(m==='ayar'?'Instagram uygulama ayarları henüz tamamlanmadı. (Kurulum yapan kişiye haber verin.)':m==='iptal'?'Instagram bağlantısı iptal edildi.':'Instagram bağlantısı olmadı: '+m);}}
+
+/* ---------- Güncelleme kontrolü ---------- */
+async function guncellemeKontrol(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+  if(j.surum&&j.surum!==SURUM)$('banner').style.display='flex';}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)guncellemeKontrol();});
+setInterval(guncellemeKontrol,5*60*1000);
+
+/* ---------- Başlat ---------- */
+(async()=>{await dbAc();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+  guncellemeKontrol();await hashOku();
+  const s=await ayarGet('sonYedek');const n=(await hepsi()).length;
+  if(n>=5&&(!s||Date.now()-s>7*864e5))setTimeout(()=>toast('Bir haftadır yedek alınmadı · 💾 Yedek'),1500);
+})();
+</script>
+</body>
+</html>
