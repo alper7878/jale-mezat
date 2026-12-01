@@ -109,6 +109,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <input type="file" id="galeriIn" accept="image/*" class="hidden">
       <div class="prev" id="prev"><img id="prevImg" alt=""></div>
       <p class="hint" id="prevNot">Fotoğraf isteğe bağlı, sonra da eklenebilir.</p>
+      <div id="yedekGor" class="hint hidden"></div>
 
       <label>Ürün türü</label>
       <div class="chips" id="turChips"></div>
@@ -320,12 +321,13 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
     <a class="btn sm alt" id="cAc" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT’yi aç</a>
   </div></details>
   <input type="file" id="cEkleIn" accept="image/*" class="hidden">
-  <div class="cmp hidden" id="cCmp"><div><img id="cOrj"><p>Orijinal</p></div><div><img id="cYeni"><p>ChatGPT sahnesi</p></div></div>
+  <div class="cmp hidden" id="cCmp"><div><img id="cOrj"><p>Orijinal (yedekte)</p></div><div><img id="cYeni"><p>ChatGPT görseli (kullanılıyor)</p></div></div>
+  <button class="btn hidden" id="cTamam" style="background:#2f9e5b">✓ Tamam</button>
   <p class="hint">Desen, renk ve kusurları orijinalle karşılaştırın; yapay görsel ayrıntıları değiştirebilir.</p>
 </div></dialog>
 
 <script>
-const SURUM = "1.7.0";
+const SURUM = "1.8.0";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -342,6 +344,8 @@ const TURLER = [
 ];
 const turBul = k => TURLER.find(t=>t.k===k) || TURLER[TURLER.length-1];
 const DURUM = {satista:'Satışta', satildi:'Satıldı', cekildi:'Satıştan çekildi'};
+const sahneSon = u => !!u.sahne && (u.sahneTarih||1) > (u.fotoTarih||0);
+const anaGorsel = u => sahneSon(u) ? u.sahne : (u.foto || u.sahne);
 const TL = n => (n||n===0) && n!=='' ? Number(n).toLocaleString('tr-TR')+' TL' : '';
 
 /* ---------- IndexedDB ---------- */
@@ -406,7 +410,7 @@ $('kaydetBtn').onclick=async()=>{
   if(duzenId){u=await getir(duzenId);if(u.tur!==secTur){u.kod=await yeniKod(secTur);u.tur=secTur;}}
   else{u={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),kod:await yeniKod(secTur),tur:secTur,durum:'satista',tarih:Date.now()};}
   Object.assign(u,{ad,olcu:$('fOlcu').value.trim(),fiyat,not:$('fNot').value.trim(),kusur:$('fKusur').value.trim()});
-  if(yeniFoto)u.foto=yeniFoto;
+  if(yeniFoto){u.foto=yeniFoto;u.fotoTarih=Date.now();}
   const satisaGec=secDurum==='satildi'&&u.durum!=='satildi';
   if(secDurum!=='satildi'){u.durum=secDurum;if(secDurum==='satista'){delete u.alici;delete u.satisFiyat;delete u.satisTarih;}}
   await yaz(u);sonKaydedilen=u.id;
@@ -414,13 +418,23 @@ $('kaydetBtn').onclick=async()=>{
   formTemizle();toast((u.foto?'📷 Fotoğrafla birlikte kaydedildi: ':'Kaydedildi: ')+u.kod);git('askilik');
 };
 let sonKaydedilen=null;
-function formTemizle(){['fAd','fOlcu','fFiyat','fNot','fKusur'].forEach(i=>$(i).value='');yeniFoto=null;duzenId=null;
+function yedekGorCiz(u,orjinalAcik){const d=$('yedekGor');
+  if(!(u&&u.sahne&&u.foto)){d.classList.add('hidden');d.innerHTML='';return;}
+  const son=sahneSon(u);d.classList.remove('hidden');
+  d.innerHTML=(orjinalAcik?'Gösterilen: <b>'+(son?'yedekteki orijinal fotoğraf':'yedekteki ChatGPT görseli')+'</b>':'Gösterilen: <b>'+(son?'ChatGPT görseli':'son çekilen fotoğraf')+'</b> · '+(son?'orijinal fotoğraf':'ChatGPT görseli')+' yedekte duruyor.')+
+   ` <a href="#" id="yedekAc" style="color:var(--tq);font-weight:700">${orjinalAcik?'Son görsele dön':'Yedeği göster'}</a>`+
+   (orjinalAcik?` · <a href="#" id="yedekKullan" style="color:var(--tq);font-weight:700">Bunu kullan</a>`:'');
+  $('yedekAc').onclick=e=>{e.preventDefault();const goster=orjinalAcik?anaGorsel(u):(son?u.foto:u.sahne);$('prevImg').src=goster;yedekGorCiz(u,!orjinalAcik);};
+  const k=$('yedekKullan');if(k)k.onclick=async e=>{e.preventDefault();const t=Date.now();if(son)u.fotoTarih=t;else u.sahneTarih=t;await yaz(u);$('prevImg').src=anaGorsel(u);yedekGorCiz(u,false);toast('Görsel değiştirildi; diğeri yedekte');};}
+function formTemizle(){$('yedekGor').classList.add('hidden');['fAd','fOlcu','fFiyat','fNot','fKusur'].forEach(i=>$(i).value='');yeniFoto=null;duzenId=null;
   $('prev').style.display='none';$('prevNot').textContent='Fotoğraf isteğe bağlı, sonra da eklenebilir.';
   $('kaydetBtn').textContent='Askılığa kaydet';$('ekleBaslik').textContent='Yeni ürün';$('vazgecBtn').classList.add('hidden');secDurum='satista';fDurumCiz();}
 $('vazgecBtn').onclick=()=>{formTemizle();git('askilik');};
 async function duzenle(id){const u=await getir(id);duzenId=id;secTur=u.tur;turChipCiz();secDurum=u.durum||'satista';fDurumCiz();
   $('fAd').value=u.ad||'';$('fOlcu').value=u.olcu||'';$('fFiyat').value=u.fiyat||'';$('fNot').value=u.not||'';$('fKusur').value=u.kusur||'';
-  if(u.foto){$('prevImg').src=u.foto;$('prev').style.display='block';$('prevNot').textContent='Fotoğrafı değiştirmek için kamera ya da galeri düğmesine dokunun.';}
+  const g=anaGorsel(u);
+  if(g){$('prevImg').src=g;$('prev').style.display='block';$('prevNot').textContent='Fotoğrafı değiştirmek için kamera ya da galeri düğmesine dokunun.';}
+  yedekGorCiz(u,false);
   $('ekleBaslik').textContent='Düzenle · '+u.kod;$('kaydetBtn').textContent='Değişiklikleri kaydet';$('vazgecBtn').classList.remove('hidden');git('ekle');}
 
 /* ---------- Askılık ---------- */
@@ -437,7 +451,7 @@ async function listeCiz(){
   if(q)l=l.filter(u=>[u.kod,u.ad,u.alici,u.not].join(' ').toLocaleLowerCase('tr').includes(q));
   if(sonKaydedilen){const i=l.findIndex(u=>u.id===sonKaydedilen);if(i>0)l.unshift(l.splice(i,1)[0]);}
   if(!l.length){$('liste').innerHTML=`<div class="empty">Bu listede ürün yok.<br><button class="btn sm" onclick="git('ekle')">＋ Ürün ekle</button></div>`;return;}
-  $('liste').innerHTML=l.map(u=>{const t=turBul(u.tur);const img=u.sahne||u.foto;
+  $('liste').innerHTML=l.map(u=>{const t=turBul(u.tur);const img=anaGorsel(u);
     return `<div class="card"><div class="item">
       <div class="ph" style="${img?`background-image:url(${img})`:''}">${img?'':'Fotoğraf yok'}</div>
       <div class="info">
@@ -500,7 +514,7 @@ let K={id:null,format:'post',gorunum:'studyo',yazi:'yok'};
 function chipSet(el,arr,val,fn){el.innerHTML=arr.map(([k,a])=>`<button class="chip ${k===val?'on':''}" data-k="${k}">${a}</button>`).join('');
   el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>fn(c.dataset.k));}
 async function kartAc(id){K.id=id;const u=await getir(id);$('kKod').textContent=u.kod+' · '+u.ad;$('kNot').value=u.not||'';
-  K.yazi='yok';K.gorunum=u.sahne?'sahne':'studyo';$('kAciklama').value=await aciklamaYap(u);await kartCiz();$('dKart').showModal();}
+  K.yazi='yok';K.gorunum=sahneSon(u)?'sahne':'studyo';$('kAciklama').value=await aciklamaYap(u);await kartCiz();$('dKart').showModal();}
 async function kartCiz(){
   const u=await getir(K.id);
   chipSet($('kFormat'),FORMATLAR.map(f=>[f.k,f.ad]),K.format,k=>{K.format=k;kartCiz()});
@@ -578,7 +592,8 @@ let C={id:null,sahne:'manken'};
 async function sahneAc(id){C.id=id;const u=await getir(id);C.sahne=VARSAYILAN[u.tur]||'masa';$('cKod').textContent=u.kod+' · '+u.ad;sahneCiz(u);$('dSahne').showModal();}
 function sahneCiz(u){if(tanima)tanima.stop();chipSet($('cSahne'),SAHNELER.map(s=>[s[0],s[1]]),C.sahne,k=>{C.sahne=k;sahneCiz(u)});
   const s=SAHNELER.find(x=>x[0]===C.sahne);$('cTarif').value=s[0]==='kendi'?'':s[2]+' '+KORU;
-  $('cCmp').classList.toggle('hidden',!u.sahne);if(u.sahne){$('cOrj').src=u.foto;$('cYeni').src=u.sahne;}}
+  $('cCmp').classList.toggle('hidden',!u.sahne);$('cTamam').classList.toggle('hidden',!u.sahne);if(u.sahne){$('cOrj').src=u.foto;$('cYeni').src=u.sahne;}}
+$('cTamam').onclick=()=>$('dSahne').close();
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let tanima=null;
 function mikCiz(){const b=$('cMik');b.classList.toggle('dinliyor',!!tanima);b.textContent=tanima?'⏹ Dinliyorum… bitirmek için dokunun':'🎤 Konuşarak yaz';}
@@ -609,7 +624,7 @@ $('cGonder').onclick=async()=>{if(tanima)tanima.stop();const u=await getir(C.id)
   }else{indir(f,u.kod+'.jpg');toast('Tarif kopyalandı, fotoğraf indirildi');setTimeout(()=>window.open('https://chatgpt.com/','_blank'),800);}};
 $('cEkleBtn').onclick=()=>$('cEkleIn').click();
 $('cEkleIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=await getir(C.id);
-  u.sahne=await kucult(await dosyaOku(f));await yaz(u);sahneCiz(u);toast('Sahne görseli eklendi: '+u.kod);listeCiz();};
+  u.sahne=await kucult(await dosyaOku(f));u.sahneTarih=Date.now();await yaz(u);sahneCiz(u);toast('✓ ChatGPT görseli eklendi: '+u.kod);listeCiz();$('cTamam').scrollIntoView({behavior:'smooth',block:'center'});};
 
 /* ---------- Yedek ---------- */
 async function yedekVeri(){const urunler=await hepsi();const ayar=await tx('ayar','readonly',s=>s.getAll());
