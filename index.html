@@ -78,6 +78,18 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 .seg{display:flex;background:#eef2ee;border-radius:12px;padding:3px;gap:3px;margin-top:10px}
 .seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--mut)}
 .seg button.on.s-satista{background:#1f7a45;color:#fff}.seg button.on.s-satildi{background:#b4302a;color:#fff}.seg button.on.s-cekildi{background:#7a8584;color:#fff}
+.kl details{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.kl summary{list-style:none;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer}
+.kl summary::-webkit-details-marker{display:none}
+.kl summary::after{content:"＋";margin-left:auto;color:var(--tq);font-weight:400}
+.kl details[open] summary::after{content:"－"}
+.kl .ic{width:34px;height:34px;border-radius:10px;background:var(--sage);display:flex;align-items:center;justify-content:center;flex:none}
+.kl .ic-ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#4f5bd5)}
+.kl ol,.kl ul{margin:0;padding:0 16px 14px 34px}
+.kl li{margin:6px 0}
+.kl p{margin:0;padding:0 16px 12px}
+.kl .ip{background:#fff7e6;border-left:4px solid var(--gold);margin:0 16px 14px;padding:10px 12px;border-radius:8px;font-size:14px}
+.kl b{color:var(--tq)}
 .hidden{display:none!important}
 </style>
 </head>
@@ -130,6 +142,90 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
     <div id="satislar"></div>
   </section>
 
+  <!-- KILAVUZ -->
+  <section id="v-kilavuz" class="view hidden kl">
+    <div class="card" style="background:var(--tq);color:#fff">
+      <h2 style="margin:0 0 4px">Kullanma kılavuzu</h2>
+      <div style="font-size:14px;opacity:.9">Bir başlığa dokunun, açılsın. Haftalık düzen: <b style="color:#fff">çek → kaydet → paylaş → canlı yayın → satışları işle → yedek al.</b></div>
+    </div>
+
+    <details open><summary><span class="ic">📱</span>Telefona kurulum</summary>
+      <ol><li>Chrome’da <b>jale-mezat.vercel.app</b> adresini açın.</li>
+      <li>Sağ üstteki <b>⋮</b> → <b>Ana ekrana ekle</b>.</li>
+      <li>Bundan sonra ana ekrandaki <b>Jale Mezat</b> simgesinden açın.</li></ol>
+      <div class="ip">Kayıtlar bu telefondaki Chrome’da durur. Chrome verilerini silmeyin; haftada bir yedek alın.</div>
+    </details>
+
+    <details><summary><span class="ic">＋</span>Ürün ekleme</summary>
+      <ol><li><b>＋ Ürün ekle</b> → <b>📷 Kamerayla çek</b> (veya <b>Galeriden seç</b>).</li>
+      <li>Ürün türünü seçin: Giyim, Ayakkabı, Kolye, Bileklik, Takı, Sofra, Süs eşyası…</li>
+      <li>Adını yazın. Beden/ölçü, açılış fiyatı, not ve kusur isteğe bağlıdır.</li>
+      <li>Durumu seçin (genelde <b>🟢 Satışta</b>) → <b>Askılığa kaydet</b>.</li></ol>
+      <p>Uygulama ürüne otomatik kod verir: <b>J-GIY-001</b> (giyim), <b>J-KOL-001</b> (kolye), <b>J-SUS-001</b> (süs)… Kodu küçük bir kâğıda yazıp ürüne/askıya takın; canlı yayında ve kargoda hep bu kodu kullanın.</p>
+    </details>
+
+    <details><summary><span class="ic">💡</span>İyi fotoğraf için</summary>
+      <ul><li>Gün ışığında, pencere kenarında çekin; <b>flaşı kapatın</b>.</li>
+      <li>Düz, açık renkli bir zemin veya duvar kullanın.</li>
+      <li>Elbise: tam boy bir kare + kumaşa yakın bir kare. Kusur varsa onu da çekin.</li>
+      <li>Takı ve parlak tabaklarda mat bir örtü üstünde çekin.</li></ul>
+    </details>
+
+    <details><summary><span class="ic">👗</span>Askılık ve durumlar</summary>
+      <p>Askılıkta bütün ürünler kodlarıyla görünür. Üstteki sekmelerle <b>Satışta / Satıldı / Çekilen / Hepsi</b> arasında geçin; arama kutusuna kod, ürün adı veya alıcı yazabilirsiniz.</p>
+      <ul><li><b>🟢 Satışta</b>: mezatta satılacak.</li>
+      <li><b>🔴 Satıldı</b>: dokununca alıcının Instagram adını ve son fiyatı sorar.</li>
+      <li><b>⚪ Çekildi</b>: satmaktan vazgeçtiniz. Ürün ve kodu silinmez; istediğinizde tekrar <b>Satışta</b> yapabilirsiniz.</li></ul>
+      <p><b>Düzenle</b> ile ad, fiyat, fotoğraf değiştirilebilir.</p>
+    </details>
+
+    <details><summary><span class="ic ic-ig">📸</span>Instagram görseli ve paylaşma</summary>
+      <ol><li>Askılıkta ürünün altındaki <b>📸 Instagram görseli</b>’ne dokunun.</li>
+      <li><b>Paylaşım yeri</b>: Gönderi (4:5), Hikâye (9:16) veya Kare.</li>
+      <li><b>Görünüm</b>: <b>Stüdyo</b> fotoğrafı aydınlatır, sade çerçeveye koyar. <b>Orijinal</b> olduğu gibi kullanır.</li>
+      <li><b>Yazı</b>: Yazısız, Sadece fiyat, Sadece not, Fiyat ve not ya da Ayrıntılı kart.</li>
+      <li><b>📤 Instagram’da paylaş</b> → listeden <b>Instagram Akış</b> (gönderi) ya da <b>Instagram Hikâyeler</b>’i seçin.</li></ol>
+      <div class="ip">Gönderide açıklama metni otomatik kopyalanır: Instagram’da açıklama kutusuna uzun basıp <b>Yapıştır</b> deyin. Listede Instagram yoksa <b>İndir</b>’e dokunup Instagram’dan galeriden seçin.</div>
+      <p>Yayın saatini ve etiketleri <b>⚙️ Ayarlar</b>’dan bir kez yazın; her açıklamaya otomatik eklenir.</p>
+    </details>
+
+    <details><summary><span class="ic">✨</span>ChatGPT sahnesi (manken, boyunda kolye…)</summary>
+      <ol><li>Askılıkta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin veya kendi tarifinizi yazın.</li>
+      <li><b>Fotoğraf + tarifi ChatGPT’ye gönder</b> → listeden <b>ChatGPT</b>’yi seçin → gönderin.</li>
+      <li>Çıkan görseli telefona kaydedin.</li>
+      <li>Jale Mezat’a dönüp <b>Hazır görseli bu ürüne ekle</b> → kaydettiğiniz görseli seçin.</li></ol>
+      <div class="ip">Paylaşmadan önce desen, renk ve kusurları orijinal fotoğrafla karşılaştırın; yapay görsel ayrıntıları değiştirebilir. Tarif ChatGPT’ye yazılı gelmezse kutuya uzun basıp Yapıştır deyin.</div>
+    </details>
+
+    <details><summary><span class="ic">🔴</span>Canlı yayın sırasında</summary>
+      <ol><li>Bir gün önce hikâyede birkaç ürünü kodu, fiyatı ve yayın saatiyle paylaşın.</li>
+      <li>Yayın başında kuralları söyleyin: teklif artışı, kazananın nasıl belirlendiği, ödeme süresi.</li>
+      <li>Yayın sırasında telefonda uygulama değiştirmeyin; satılanları bir kâğıda <b>kod · alıcı · fiyat</b> olarak yazın (ör. J-GIY-012 · @ayse · 450).</li>
+      <li>Yayın bitince Askılık’ta her ürüne <b>🔴 Satıldı</b> deyip alıcıyı ve fiyatı girin.</li></ol>
+    </details>
+
+    <details><summary><span class="ic">📒</span>Satışlar, ödeme ve kargo</summary>
+      <ul><li><b>Satışlar</b> sekmesinde satılan ürün sayısı, satış oranı, toplam tutar ve ödemesi beklenen tutar görünür.</li>
+      <li>Ödeme gelince <b>Ödeme bekleniyor</b> → <b>✓ Ödendi</b>; kargoya verince <b>✓ Kargolandı</b>’ya dokunun.</li>
+      <li><b>Satış listesini indir (Excel)</b> bütün satışları tablo olarak indirir.</li></ul>
+    </details>
+
+    <details><summary><span class="ic">💾</span>Yedek ve geri yükleme</summary>
+      <ul><li><b>⚙️ Ayarlar → Yedek indir</b> ya da <b>Yedeği paylaş</b> (WhatsApp’ta kendinize veya Google Drive’a). Haftada bir yapın; 7 gündür yedek yoksa uygulama hatırlatır.</li>
+      <li>Telefon değişirse veya kayıtlar silinirse: <b>Yedekten geri yükle</b> → yedek dosyasını seçin.</li></ul>
+    </details>
+
+    <details><summary><span class="ic">⟳</span>Güncelleme</summary>
+      <p>Sağ üstteki düğme <b style="color:#2f9e5b">yeşil ✓ Güncel</b> ise her şey yeni. <b style="color:#d93a2f">Kırmızı ⟳ Güncelle</b> yanıp sönüyorsa yeni sürüm gelmiştir; dokunun. Kayıtlar silinmez.</p>
+    </details>
+
+    <details><summary><span class="ic">🛟</span>Sorun olursa</summary>
+      <ul><li><b>Fotoğraf kaydedilmedi</b>: ürün adını yazdığınızdan emin olun; kayıttan sonra kartta “Fotoğraf bu ürünle birlikte kaydedildi” yazar.</li>
+      <li><b>Paylaş listesi açılmıyor</b>: İndir’e dokunun, sonra Instagram/ChatGPT’den galeriden seçin.</li>
+      <li><b>Sayfa garip görünüyor</b>: sağ üstteki Güncelle düğmesine dokunun veya Chrome’da sayfayı aşağı çekip yenileyin.</li></ul>
+    </details>
+  </section>
+
   <!-- AYARLAR / YEDEK -->
   <section id="v-yedek" class="view hidden">
     <div class="card">
@@ -165,6 +261,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
   <button data-v="ekle" class="on"><b>＋</b>Ürün ekle</button>
   <button data-v="askilik"><b>👗</b>Askılık</button>
   <button data-v="defter"><b>📒</b>Satışlar</button>
+  <button data-v="kilavuz"><b>❓</b>Kılavuz</button>
   <button data-v="yedek"><b>⚙️</b>Ayarlar</button>
 </nav>
 
@@ -225,7 +322,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 </div></dialog>
 
 <script>
-const SURUM = "1.5.0";
+const SURUM = "1.6.0";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -565,6 +662,7 @@ setInterval(guncellemeKontrol,2*60*1000);
 /* ---------- Başlat ---------- */
 (async()=>{await dbAc();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
   guncellemeKontrol();await hashOku();
+  if(!(await ayarGet('kilavuzGoruldu'))){await ayarSet('kilavuzGoruldu',1);if(!(await hepsi()).length)git('kilavuz');}
   const s=await ayarGet('sonYedek');const n=(await hepsi()).length;
   if(n>=5&&(!s||Date.now()-s>7*864e5))setTimeout(()=>toast('Bir haftadır yedek alınmadı · 💾 Yedek'),1500);
 })();
