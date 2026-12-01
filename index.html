@@ -100,6 +100,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
   <!-- ÜRÜN EKLE -->
   <section id="v-ekle" class="view">
     <div class="card">
+      <button class="btn ghost hidden" id="geriBtn" style="margin:0 0 10px;width:auto;padding:8px 14px">← Geri (Askılık)</button>
       <h2 id="ekleBaslik">Yeni ürün</h2>
       <div class="row">
         <button class="btn" id="kameraBtn">📷 Kamerayla çek</button>
@@ -327,7 +328,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 </div></dialog>
 
 <script>
-const SURUM = "1.8.0";
+const SURUM = "1.8.1";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -376,7 +377,7 @@ async function paylas(blob,ad,metin){const f=new File([blob],ad,{type:blob.type}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 /* ---------- Gezinme ---------- */
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>git(b.dataset.v));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(duzenId&&b.dataset.v!=='ekle')formTemizle();if(duzenId&&b.dataset.v==='ekle')formTemizle();git(b.dataset.v);});
 function git(v){document.querySelectorAll('.view').forEach(s=>s.classList.add('hidden'));$('v-'+v).classList.remove('hidden');
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='askilik')listeCiz(); if(v==='defter')defterCiz(); if(v==='yedek'){yedekBilgi();igAyarCiz();} scrollTo(0,0);}
@@ -428,14 +429,15 @@ function yedekGorCiz(u,orjinalAcik){const d=$('yedekGor');
   const k=$('yedekKullan');if(k)k.onclick=async e=>{e.preventDefault();const t=Date.now();if(son)u.fotoTarih=t;else u.sahneTarih=t;await yaz(u);$('prevImg').src=anaGorsel(u);yedekGorCiz(u,false);toast('Görsel değiştirildi; diğeri yedekte');};}
 function formTemizle(){$('yedekGor').classList.add('hidden');['fAd','fOlcu','fFiyat','fNot','fKusur'].forEach(i=>$(i).value='');yeniFoto=null;duzenId=null;
   $('prev').style.display='none';$('prevNot').textContent='Fotoğraf isteğe bağlı, sonra da eklenebilir.';
-  $('kaydetBtn').textContent='Askılığa kaydet';$('ekleBaslik').textContent='Yeni ürün';$('vazgecBtn').classList.add('hidden');secDurum='satista';fDurumCiz();}
+  $('kaydetBtn').textContent='Askılığa kaydet';$('ekleBaslik').textContent='Yeni ürün';$('vazgecBtn').classList.add('hidden');$('geriBtn').classList.add('hidden');secDurum='satista';fDurumCiz();}
 $('vazgecBtn').onclick=()=>{formTemizle();git('askilik');};
+$('geriBtn').onclick=()=>{formTemizle();git('askilik');};
 async function duzenle(id){const u=await getir(id);duzenId=id;secTur=u.tur;turChipCiz();secDurum=u.durum||'satista';fDurumCiz();
   $('fAd').value=u.ad||'';$('fOlcu').value=u.olcu||'';$('fFiyat').value=u.fiyat||'';$('fNot').value=u.not||'';$('fKusur').value=u.kusur||'';
   const g=anaGorsel(u);
   if(g){$('prevImg').src=g;$('prev').style.display='block';$('prevNot').textContent='Fotoğrafı değiştirmek için kamera ya da galeri düğmesine dokunun.';}
   yedekGorCiz(u,false);
-  $('ekleBaslik').textContent='Düzenle · '+u.kod;$('kaydetBtn').textContent='Değişiklikleri kaydet';$('vazgecBtn').classList.remove('hidden');git('ekle');}
+  $('ekleBaslik').textContent='Düzenle · '+u.kod;$('kaydetBtn').textContent='Değişiklikleri kaydet';$('vazgecBtn').classList.remove('hidden');$('geriBtn').classList.remove('hidden');git('ekle');}
 
 /* ---------- Askılık ---------- */
 let filtre='satista';
@@ -594,16 +596,17 @@ function sahneCiz(u){if(tanima)tanima.stop();chipSet($('cSahne'),SAHNELER.map(s=
   const s=SAHNELER.find(x=>x[0]===C.sahne);$('cTarif').value=s[0]==='kendi'?'':s[2]+' '+KORU;
   $('cCmp').classList.toggle('hidden',!u.sahne);$('cTamam').classList.toggle('hidden',!u.sahne);if(u.sahne){$('cOrj').src=u.foto;$('cYeni').src=u.sahne;}}
 $('cTamam').onclick=()=>$('dSahne').close();
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const SR_OK=!!SR;
 let tanima=null;
 function mikCiz(){const b=$('cMik');b.classList.toggle('dinliyor',!!tanima);b.textContent=tanima?'⏹ Dinliyorum… bitirmek için dokunun':'🎤 Konuşarak yaz';}
 $('cMik').onclick=()=>{
-  if(!SR){toast('Bu tarayıcıda yok; klavyedeki 🎤 tuşuyla söyleyin');$('cTarif').focus();return;}
+  if(!SR){C.sahne='kendi';getir(C.id).then(u=>{sahneCiz(u);$('cTarif').value='';$('cTarif').focus();});toast('Klavyedeki 🎤 tuşuna basıp söyleyin');return;}
   if(tanima){tanima.stop();return;}
   if(C.sahne!=='kendi'){C.sahne='kendi';getir(C.id).then(u=>{sahneCiz(u);mikBasla();});return;}
+  if(!SR_OK){$('cTarif').value='';}
   mikBasla();};
 function mikBasla(){
-  const bas=$('cTarif').value.trim();
+  $('cTarif').value='';const bas='';
   tanima=new SR();tanima.lang='tr-TR';tanima.interimResults=true;tanima.continuous=true;
   tanima.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
     t=t.trim();if(t)t=t.charAt(0).toLocaleUpperCase('tr')+t.slice(1);$('cTarif').value=(bas?bas+' ':'')+t;};
