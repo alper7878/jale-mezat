@@ -90,6 +90,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 .kl p{margin:0;padding:0 16px 12px}
 .kl .ip{background:#fff7e6;border-left:4px solid var(--gold);margin:0 16px 14px;padding:10px 12px;border-radius:8px;font-size:14px}
 .kl b{color:var(--tq)}
+#cMik.dinliyor{background:#d93a2f;color:#fff;animation:nabiz 1.6s infinite}
 .hidden{display:none!important}
 </style>
 </head>
@@ -190,7 +191,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
     </details>
 
     <details><summary><span class="ic">✨</span>ChatGPT sahnesi (manken, boyunda kolye…)</summary>
-      <ol><li>Askılıkta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin veya kendi tarifinizi yazın.</li>
+      <ol><li>Askılıkta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin, kendi tarifinizi yazın ya da <b>🎤 Konuşarak yaz</b>’a dokunup söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”); bitince tekrar dokunun. Kendi tarifinize “ürünü değiştirme” uyarısı otomatik eklenir.</li>
       <li><b>Fotoğraf + tarifi ChatGPT’ye gönder</b> → listeden <b>ChatGPT</b>’yi seçin → gönderin.</li>
       <li>Çıkan görseli telefona kaydedin.</li>
       <li>Jale Mezat’a dönüp <b>Hazır görseli bu ürüne ekle</b> → kaydettiğiniz görseli seçin.</li></ol>
@@ -307,6 +308,8 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
   <div class="chips" id="cSahne"></div>
   <label>Tarif (ChatGPT'ye yapıştırılacak)</label>
   <textarea id="cTarif" style="min-height:130px"></textarea>
+  <button class="btn alt" id="cMik" style="margin-top:6px">🎤 Konuşarak yaz</button>
+  <p class="hint" id="cMikNot">Mikrofona dokunun, ne istediğinizi söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”). Bitince tekrar dokunun.</p>
   <button class="btn" id="cGonder" style="background:#10a37f">✨ 1 · Fotoğraf + tarifi ChatGPT’ye gönder</button>
   <p class="hint">Açılan listeden <b>ChatGPT</b>’yi seçin; fotoğraf ekli, tarif yazılı gelir → gönderin. Tarif yazılı gelmezse kutuya uzun basıp <b>Yapıştır</b> deyin (zaten kopyalandı). Çıkan görseli telefona kaydedin.</p>
   <button class="btn ghost" id="cEkleBtn">2 · Hazır görseli bu ürüne ekle</button>
@@ -322,7 +325,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 </div></dialog>
 
 <script>
-const SURUM = "1.6.0";
+const SURUM = "1.7.0";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -573,12 +576,31 @@ const SAHNELER=[
 const VARSAYILAN={GIY:'manken',SOF:'masa',SUS:'masa',KOL:'boyun',BIL:'bilek',TAK:'parmak',AYK:'ayakkabi',DGR:'masa'};
 let C={id:null,sahne:'manken'};
 async function sahneAc(id){C.id=id;const u=await getir(id);C.sahne=VARSAYILAN[u.tur]||'masa';$('cKod').textContent=u.kod+' · '+u.ad;sahneCiz(u);$('dSahne').showModal();}
-function sahneCiz(u){chipSet($('cSahne'),SAHNELER.map(s=>[s[0],s[1]]),C.sahne,k=>{C.sahne=k;sahneCiz(u)});
+function sahneCiz(u){if(tanima)tanima.stop();chipSet($('cSahne'),SAHNELER.map(s=>[s[0],s[1]]),C.sahne,k=>{C.sahne=k;sahneCiz(u)});
   const s=SAHNELER.find(x=>x[0]===C.sahne);$('cTarif').value=s[0]==='kendi'?'':s[2]+' '+KORU;
   $('cCmp').classList.toggle('hidden',!u.sahne);if(u.sahne){$('cOrj').src=u.foto;$('cYeni').src=u.sahne;}}
-$('cKopya').onclick=async()=>{try{await navigator.clipboard.writeText($('cTarif').value);toast('Tarif kopyalandı');}catch(e){$('cTarif').select();document.execCommand('copy');toast('Tarif kopyalandı');}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let tanima=null;
+function mikCiz(){const b=$('cMik');b.classList.toggle('dinliyor',!!tanima);b.textContent=tanima?'⏹ Dinliyorum… bitirmek için dokunun':'🎤 Konuşarak yaz';}
+$('cMik').onclick=()=>{
+  if(!SR){toast('Bu tarayıcıda yok; klavyedeki 🎤 tuşuyla söyleyin');$('cTarif').focus();return;}
+  if(tanima){tanima.stop();return;}
+  if(C.sahne!=='kendi'){C.sahne='kendi';getir(C.id).then(u=>{sahneCiz(u);mikBasla();});return;}
+  mikBasla();};
+function mikBasla(){
+  const bas=$('cTarif').value.trim();
+  tanima=new SR();tanima.lang='tr-TR';tanima.interimResults=true;tanima.continuous=true;
+  tanima.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+    t=t.trim();if(t)t=t.charAt(0).toLocaleUpperCase('tr')+t.slice(1);$('cTarif').value=(bas?bas+' ':'')+t;};
+  tanima.onerror=e=>{toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'Mikrofon izni verilmedi. Chrome’da izin verin.':e.error==='no-speech'?'Ses duyulmadı, tekrar deneyin':'Ses tanınamadı, tekrar deneyin');};
+  tanima.onend=()=>{tanima=null;mikCiz();};
+  try{tanima.start();}catch(e){tanima=null;}
+  mikCiz();}
+$('dSahne').addEventListener('close',()=>{if(tanima)tanima.stop();});
+$('cKopya').onclick=async()=>{try{await navigator.clipboard.writeText(gidecekTarif());toast('Tarif kopyalandı');}catch(e){$('cTarif').select();document.execCommand('copy');toast('Tarif kopyalandı');}};
 $('cFoto').onclick=async()=>{const u=await getir(C.id);indir(dataUrlBlob(u.foto),u.kod+'.jpg');toast('Fotoğraf indirildi');};
-$('cGonder').onclick=async()=>{const u=await getir(C.id);const tarif=$('cTarif').value.trim();
+function gidecekTarif(){let t=$('cTarif').value.trim();if(t&&C.sahne==='kendi'&&!t.includes('birebir koru'))t=t+(/[.!?]$/.test(t)?' ':'. ')+KORU;return t;}
+$('cGonder').onclick=async()=>{if(tanima)tanima.stop();const u=await getir(C.id);const tarif=gidecekTarif();
   if(!tarif){toast('Önce tarifi yazın');$('cTarif').focus();return;}
   try{await navigator.clipboard.writeText(tarif);}catch(e){}
   const f=new File([dataUrlBlob(u.foto)],u.kod+'.jpg',{type:'image/jpeg'});
