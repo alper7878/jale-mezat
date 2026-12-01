@@ -123,12 +123,13 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
   <!-- AYARLAR / YEDEK -->
   <section id="v-yedek" class="view hidden">
     <div class="card">
-      <h2>Instagram</h2>
+      <h2>Instagram paylaşım metni</h2>
+      <div id="igOto" class="hidden">
       <div class="meta" id="igDurum">Bağlı değil</div>
       <button class="btn" id="igBaglan">Instagram’a bağlan</button>
       <button class="btn ghost hidden" id="igKopar">Bağlantıyı kaldır</button>
-      <p class="hint">Bağlanınca görseller tek dokunuşla hikâyeye ya da gönderi olarak gider. “Paylaş” yolu yedek olarak her zaman durur.</p>
-      <h3>Gönderi açıklaması</h3>
+      </div>
+      <p class="hint" style="margin-top:0">Gönderi paylaşırken açıklama bu bilgilerle hazırlanır ve kendiliğinden kopyalanır; Instagram’da açıklama kutusuna uzun basıp “Yapıştır” demek yeterli.</p>
       <label>Canlı yayın zamanı</label><input id="ayYayin" placeholder="ör. Bu akşam 21:00 canlı mezatta">
       <label>Etiketler</label><input id="ayEtiket" placeholder="#mezat #ikinciel #vintage">
       <button class="btn alt" id="ayKaydet">Kaydet</button>
@@ -173,9 +174,9 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
   <input id="kNot" placeholder="Kartta yazacak not" style="margin-bottom:8px">
   <canvas class="out" id="kCanvas"></canvas>
   <div id="kAcikKutu"><label>Gönderi açıklaması</label><textarea id="kAciklama" style="min-height:110px"></textarea></div>
-  <button class="btn" id="kOto" style="background:linear-gradient(90deg,#c13584,#e1306c,#f77737)">🚀 Otomatik gönder</button>
+  <button class="btn hidden" id="kOto" style="background:linear-gradient(90deg,#c13584,#e1306c,#f77737)">🚀 Otomatik gönder</button>
   <div class="btns">
-    <button class="btn alt" id="kPaylas">Paylaş (Instagram’ı aç)</button>
+    <button class="btn" id="kPaylas" style="background:linear-gradient(90deg,#c13584,#e1306c,#f77737)">📤 Instagram’da paylaş</button>
     <button class="btn ghost" id="kIndir">İndir</button>
   </div>
   <p class="hint" id="kIpucu"></p>
@@ -212,7 +213,8 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 </div></dialog>
 
 <script>
-const SURUM = "1.1.0";
+const SURUM = "1.2.0";
+const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
 /* ---------- Tanımlar ---------- */
@@ -435,7 +437,8 @@ $('kNot').oninput=()=>kartCiz();
 function kartBlob(){return new Promise(r=>$('kCanvas').toBlob(r,'image/jpeg',.92));}
 $('kPaylas').onclick=async()=>{const u=await getir(K.id);const b=await kartBlob();
   if(K.format!=='story'){try{await navigator.clipboard.writeText($('kAciklama').value);toast('Açıklama kopyalandı · Instagram’da yapıştırın');}catch(e){}}
-  await paylas(b,u.kod+'-'+K.format+'.jpg','');};
+  const ok=await paylas(b,u.kod+'-'+K.format+'.jpg','');
+  if(ok){(u.paylasim=u.paylasim||[]).push({tur:K.format==='story'?'STORY':'FEED',tarih:Date.now(),elle:true});await yaz(u);listeCiz();}};
 $('kOto').onclick=otoGonder;
 $('kIndir').onclick=async()=>{const u=await getir(K.id);indir(await kartBlob(),u.kod+'-'+K.format+'.jpg');toast('Galeriye indirildi');};
 
@@ -486,7 +489,7 @@ async function yedekBilgi(){const n=(await hepsi()).length;const s=await ayarGet
 function paylasimOzet(u){const h=u.paylasim.filter(p=>p.tur==='STORY').length,g=u.paylasim.length-h;return [h?'Hikâye '+h:'',g?'Gönderi '+g:''].filter(Boolean).join(' · ');}
 async function aciklamaYap(u){const yayin=await ayarGet('yayin')||'',etiket=await ayarGet('etiket')||'';const t=turBul(u.tur);
   return [u.kod+' · '+u.ad, u.olcu?t.olcu+': '+u.olcu:'', u.fiyat?'Açılış: '+TL(u.fiyat):'', u.not||'', u.kusur?'Not: '+u.kusur:'', yayin, etiket].filter(Boolean).join(String.fromCharCode(10));}
-async function otoDugme(){const ig=await ayarGet('ig');const b=$('kOto');
+async function otoDugme(){const ig=await ayarGet('ig');const b=$('kOto');b.classList.toggle('hidden',!OTOMATIK);
   if(!ig){b.textContent='🔗 Otomatik gönderim için Instagram’ı bağla';return;}
   b.textContent=K.format==='story'?'🚀 Hikâyeye otomatik gönder':'🚀 Gönderi olarak otomatik paylaş';}
 let gonderiliyor=false;
@@ -505,10 +508,10 @@ async function otoGonder(){
     if(!j.tamam)throw new Error(j.hata||'Paylaşım olmadı');
     const u=await getir(K.id);(u.paylasim=u.paylasim||[]).push({tur,tarih:Date.now(),link:j.link||null});await yaz(u);
     toast('✓ '+(story?'Hikâyede':'Gönderide')+' paylaşıldı: '+u.kod);listeCiz();
-  }catch(e){alert(e.message+String.fromCharCode(10,10)+'Yedek yol: “Paylaş (Instagram’ı aç)” düğmesini kullanabilirsiniz.');}
+  }catch(e){alert(e.message+String.fromCharCode(10,10)+'Yedek yol: “Instagram’da paylaş” düğmesini kullanabilirsiniz.');}
   finally{gonderiliyor=false;b.disabled=false;b.textContent=eski;otoDugme();}
 }
-async function igAyarCiz(){const ig=await ayarGet('ig');
+async function igAyarCiz(){const ig=await ayarGet('ig');$('igOto').classList.toggle('hidden',!OTOMATIK);
   $('igDurum').innerHTML=ig?('✓ Bağlı: <b>@'+esc(ig.n)+'</b>'+(ig.b?' · '+new Date(ig.b).toLocaleDateString('tr-TR')+' tarihine kadar (paylaştıkça uzar)':'')):'Bağlı değil';
   $('igBaglan').textContent=ig?'Yeniden bağlan':'Instagram’a bağlan';$('igKopar').classList.toggle('hidden',!ig);
   $('ayYayin').value=await ayarGet('yayin')||'';$('ayEtiket').value=await ayarGet('etiket')||'';}
