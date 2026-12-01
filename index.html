@@ -179,7 +179,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <ul><li><b>🟢 Satışta</b>: mezatta satılacak.</li>
       <li><b>🔴 Satıldı</b>: dokununca alıcının Instagram adını ve son fiyatı sorar.</li>
       <li><b>⚪ Çekildi</b>: satmaktan vazgeçtiniz. Ürün ve kodu silinmez; istediğinizde tekrar <b>Satışta</b> yapabilirsiniz.</li></ul>
-      <p><b>Düzenle</b> ile ad, fiyat, fotoğraf değiştirilebilir.</p>
+      <p><b>Düzenle</b> ile ad, fiyat, fotoğraf değiştirilebilir. <b>Satıldı</b> ve <b>Çekildi</b> ürünlerde <b>🗑️ Sil</b> düğmesi kaydı tamamen siler (onay sorar, geri alınamaz).</p>
     </details>
 
     <details><summary><span class="ic ic-ig">📸</span>Instagram görseli ve paylaşma</summary>
@@ -193,7 +193,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
     </details>
 
     <details><summary><span class="ic">✨</span>ChatGPT sahnesi (manken, boyunda kolye…)</summary>
-      <ol><li>Askılıkta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin, kendi tarifinizi yazın ya da <b>🎤 Konuşarak yaz</b>’a dokunup söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”); bitince tekrar dokunun. Kendi tarifinize “ürünü değiştirme” uyarısı otomatik eklenir.</li>
+      <ol><li>Askılıkta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin. En baştaki <b>🎤 Konuşarak yaz</b>’a dokunup ne istediğinizi söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”), bitince kırmızı düğmeye dokunun; ya da en sondaki <b>✍️ Kendim yazayım</b> ile yazın. Kendi tarifinize “ürünü değiştirme” uyarısı otomatik eklenir.</li>
       <li><b>Fotoğraf + tarifi ChatGPT’ye gönder</b> → listeden <b>ChatGPT</b>’yi seçin → gönderin.</li>
       <li>Çıkan görseli telefona kaydedin.</li>
       <li>Jale Mezat’a dönüp <b>Hazır görseli bu ürüne ekle</b> → kaydettiğiniz görseli seçin.</li></ol>
@@ -328,7 +328,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 </div></dialog>
 
 <script>
-const SURUM = "1.8.1";
+const SURUM = "1.9.0";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -471,9 +471,13 @@ async function listeCiz(){
               `<button class="btn sm alt" onclick="duzenle('${u.id}')">📷 Fotoğraf ekle</button>`}
         ${u.durum==='satildi'?`<button class="btn sm ghost" onclick="satAc('${u.id}')">Alıcı / fiyatı düzenle</button>`:''}
         <button class="btn sm ghost" onclick="duzenle('${u.id}')">Düzenle</button>
+        ${u.durum!=='satista'?`<button class="btn sm red" style="flex:0 0 auto" onclick="urunSil('${u.id}')" title="Kaydı sil">🗑️ Sil</button>`:''}
       </div></div>`;}).join('');
   sonKaydedilen=null;
 }
+async function urunSil(id){const u=await getir(id);
+  if(!confirm(u.kod+' · '+u.ad+' kaydı tamamen silinsin mi?'+(u.durum==='satildi'?' Satış defterinden de çıkar.':'')+' Bu işlem geri alınamaz.'))return;
+  await tx('urunler','readwrite',s=>s.delete(id));toast('🗑️ Silindi: '+u.kod);listeCiz();}
 async function kartDurum(id,d){const u=await getir(id);if(u.durum===d)return;
   if(d==='satildi')return satAc(id);
   if(u.durum==='satildi'&&!confirm(u.kod+' satış kaydı silinip “'+DURUM[d]+'” yapılsın mı?'))return;
@@ -581,30 +585,34 @@ $('kIndir').onclick=async()=>{const u=await getir(K.id);indir(await kartBlob(),u
 /* ---------- ChatGPT sahnesi ---------- */
 const KORU='Ürünün rengini, desenini, kumaşını/malzemesini, boyunu ve varsa kullanım izlerini birebir koru; ürünü değiştirme, yeniden tasarlama. Gerçekçi bir fotoğraf olsun, yazı ekleme.';
 const SAHNELER=[
+  ['ses','🎤 Konuşarak yaz',''],
   ['manken','Vitrin mankeninde','Bu fotoğraftaki kıyafeti, sade açık renkli bir butik vitrininde başsız, boş bir vitrin mankeninin üzerinde göster. Yumuşak gün ışığı, sade arka plan, dikey 4:5 kadraj.'],
   ['masa','Işıklı masada','Bu fotoğraftaki eşyayı, açık renkli ahşap bir masanın üzerinde, yandan gelen yumuşak ışıkla, sade ve sıcak bir ev ortamında göster. Arka plan hafif bulanık, dikey 4:5 kadraj.'],
   ['boyun','Boyunda kolye','Bu fotoğraftaki kolyeyi, sade krem rengi bir üst giymiş bir kadının boynunda göster. Yüz kadrajın dışında kalsın, yalnızca boyun ve omuzlar görünsün. Yumuşak ışık, dikey 4:5 kadraj.'],
   ['parmak','Parmakta yüzük','Bu fotoğraftaki yüzüğü, bakımlı bir kadın elinin parmağında, sade açık renkli bir zemin önünde yakın planda göster. Yumuşak ışık, dikey 4:5 kadraj.'],
   ['bilek','Bilekte bileklik','Bu fotoğraftaki bilekliği, bir kadının bileğinde, sade açık renkli bir zemin önünde yakın planda göster. Yumuşak ışık, dikey 4:5 kadraj.'],
   ['ayakkabi','Vitrinde ayakkabı','Bu fotoğraftaki ayakkabıyı, sade bir butik rafında ya da açık renkli bir zeminde, yandan gelen yumuşak ışıkla göster. Dikey 4:5 kadraj.'],
-  ['kendi','Kendi tarifim',''],
+  ['kendi','✍️ Kendim yazayım',''],
 ];
 const VARSAYILAN={GIY:'manken',SOF:'masa',SUS:'masa',KOL:'boyun',BIL:'bilek',TAK:'parmak',AYK:'ayakkabi',DGR:'masa'};
 let C={id:null,sahne:'manken'};
 async function sahneAc(id){C.id=id;const u=await getir(id);C.sahne=VARSAYILAN[u.tur]||'masa';$('cKod').textContent=u.kod+' · '+u.ad;sahneCiz(u);$('dSahne').showModal();}
-function sahneCiz(u){if(tanima)tanima.stop();chipSet($('cSahne'),SAHNELER.map(s=>[s[0],s[1]]),C.sahne,k=>{C.sahne=k;sahneCiz(u)});
-  const s=SAHNELER.find(x=>x[0]===C.sahne);$('cTarif').value=s[0]==='kendi'?'':s[2]+' '+KORU;
+const serbest=()=>C.sahne==='ses'||C.sahne==='kendi';
+function sahneCiz(u){if(tanima)tanima.stop();chipSet($('cSahne'),SAHNELER.map(s=>[s[0],s[1]]),C.sahne,k=>{C.sahne=k;sahneCiz(u);
+    if(k==='ses')mikDokun();else if(k==='kendi')$('cTarif').focus();});
+  const s=SAHNELER.find(x=>x[0]===C.sahne);$('cTarif').value=serbest()?'':s[2]+' '+KORU;
+  $('cTarif').placeholder=C.sahne==='ses'?'Mikrofona dokunup söyleyin, yazı buraya gelecek…':C.sahne==='kendi'?'ChatGPT’den ne istediğinizi yazın…':'';
+  $('cMik').classList.toggle('hidden',!serbest());$('cMikNot').classList.toggle('hidden',C.sahne!=='ses');
   $('cCmp').classList.toggle('hidden',!u.sahne);$('cTamam').classList.toggle('hidden',!u.sahne);if(u.sahne){$('cOrj').src=u.foto;$('cYeni').src=u.sahne;}}
 $('cTamam').onclick=()=>$('dSahne').close();
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const SR_OK=!!SR;
 let tanima=null;
 function mikCiz(){const b=$('cMik');b.classList.toggle('dinliyor',!!tanima);b.textContent=tanima?'⏹ Dinliyorum… bitirmek için dokunun':'🎤 Konuşarak yaz';}
-$('cMik').onclick=()=>{
-  if(!SR){C.sahne='kendi';getir(C.id).then(u=>{sahneCiz(u);$('cTarif').value='';$('cTarif').focus();});toast('Klavyedeki 🎤 tuşuna basıp söyleyin');return;}
+function mikDokun(){
   if(tanima){tanima.stop();return;}
-  if(C.sahne!=='kendi'){C.sahne='kendi';getir(C.id).then(u=>{sahneCiz(u);mikBasla();});return;}
-  if(!SR_OK){$('cTarif').value='';}
-  mikBasla();};
+  if(!SR){$('cTarif').value='';$('cTarif').focus();toast('Klavyedeki 🎤 tuşuna basıp söyleyin');return;}
+  mikBasla();}
+$('cMik').onclick=mikDokun;
 function mikBasla(){
   $('cTarif').value='';const bas='';
   tanima=new SR();tanima.lang='tr-TR';tanima.interimResults=true;tanima.continuous=true;
@@ -617,7 +625,7 @@ function mikBasla(){
 $('dSahne').addEventListener('close',()=>{if(tanima)tanima.stop();});
 $('cKopya').onclick=async()=>{try{await navigator.clipboard.writeText(gidecekTarif());toast('Tarif kopyalandı');}catch(e){$('cTarif').select();document.execCommand('copy');toast('Tarif kopyalandı');}};
 $('cFoto').onclick=async()=>{const u=await getir(C.id);indir(dataUrlBlob(u.foto),u.kod+'.jpg');toast('Fotoğraf indirildi');};
-function gidecekTarif(){let t=$('cTarif').value.trim();if(t&&C.sahne==='kendi'&&!t.includes('birebir koru'))t=t+(/[.!?]$/.test(t)?' ':'. ')+KORU;return t;}
+function gidecekTarif(){let t=$('cTarif').value.trim();if(t&&serbest()&&!t.includes('birebir koru'))t=t+(/[.!?]$/.test(t)?' ':'. ')+KORU;return t;}
 $('cGonder').onclick=async()=>{if(tanima)tanima.stop();const u=await getir(C.id);const tarif=gidecekTarif();
   if(!tarif){toast('Önce tarifi yazın');$('cTarif').focus();return;}
   try{await navigator.clipboard.writeText(tarif);}catch(e){}
