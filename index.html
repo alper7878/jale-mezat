@@ -161,7 +161,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 
     <details><summary><span class="ic">＋</span>Ürün ekleme</summary>
       <ol><li><b>＋ Ürün ekle</b> → <b>📷 Kamerayla çek</b> (veya <b>Galeriden seç</b>).</li>
-      <li>Ürün türünü seçin: Giyim, Ayakkabı, Kolye, Bileklik, Takı, Sofra, Süs eşyası…</li>
+      <li>Ürün türünü seçin: Giyim, Ayakkabı, Kolye, Bileklik, Takı, Sofra, Süs eşyası, Ev eşyası, Mobilya, Halı, Kilim, Örtü, Çanta…</li>
       <li>Adını yazın. Beden/ölçü, açılış fiyatı, not ve kusur isteğe bağlıdır.</li>
       <li>Durumu seçin (genelde <b>🟢 Satışta</b>) → <b>Askılığa kaydet</b>.</li></ol>
       <p>Uygulama ürüne otomatik kod verir: <b>J-GIY-001</b> (giyim), <b>J-KOL-001</b> (kolye), <b>J-SUS-001</b> (süs)… Kodu küçük bir kâğıda yazıp ürüne/askıya takın; canlı yayında ve kargoda hep bu kodu kullanın.</p>
@@ -328,7 +328,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 </div></dialog>
 
 <script>
-const SURUM = "1.9.0";
+const SURUM = "1.10.0";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -341,6 +341,12 @@ const TURLER = [
   {k:'TAK', ad:'Diğer takı', olcu:'Ölçü', ph:'ör. yüzük 16 numara'},
   {k:'SOF', ad:'Sofra & mutfak', olcu:'Ölçü / parça', ph:'ör. 6 kişilik, 24 parça'},
   {k:'SUS', ad:'Süs eşyası', olcu:'Ölçü', ph:'ör. 30 cm'},
+  {k:'EVE', ad:'Ev eşyası', olcu:'Ölçü', ph:'ör. 25 cm, 2 parça'},
+  {k:'MOB', ad:'Mobilya', olcu:'Ölçü (en × boy × yükseklik)', ph:'ör. 80 × 45 × 75 cm'},
+  {k:'HAL', ad:'Halı', olcu:'Ölçü', ph:'ör. 160 × 230 cm'},
+  {k:'KLM', ad:'Kilim', olcu:'Ölçü', ph:'ör. 120 × 180 cm'},
+  {k:'ORT', ad:'Örtü', olcu:'Ölçü', ph:'ör. 150 × 220 cm'},
+  {k:'CNT', ad:'Çanta', olcu:'Ölçü', ph:'ör. 30 × 22 cm'},
   {k:'DGR', ad:'Diğer', olcu:'Ölçü', ph:''},
 ];
 const turBul = k => TURLER.find(t=>t.k===k) || TURLER[TURLER.length-1];
@@ -592,9 +598,13 @@ const SAHNELER=[
   ['parmak','Parmakta yüzük','Bu fotoğraftaki yüzüğü, bakımlı bir kadın elinin parmağında, sade açık renkli bir zemin önünde yakın planda göster. Yumuşak ışık, dikey 4:5 kadraj.'],
   ['bilek','Bilekte bileklik','Bu fotoğraftaki bilekliği, bir kadının bileğinde, sade açık renkli bir zemin önünde yakın planda göster. Yumuşak ışık, dikey 4:5 kadraj.'],
   ['ayakkabi','Vitrinde ayakkabı','Bu fotoğraftaki ayakkabıyı, sade bir butik rafında ya da açık renkli bir zeminde, yandan gelen yumuşak ışıkla göster. Dikey 4:5 kadraj.'],
+  ['zemin','Salonda zeminde','Bu fotoğraftaki halıyı/kilimi, sade ve aydınlık bir salonun ahşap zemininde, tamamı görünecek şekilde serili göster. Yanında sade bir koltuk ya da sehpanın bir kısmı görünebilir. Yumuşak gün ışığı, dikey 4:5 kadraj.'],
+  ['oda','Odada yerinde','Bu fotoğraftaki mobilyayı, sade ve aydınlık bir ev odasında, duvara yakın, tamamı görünecek şekilde göster. Az eşyalı, sıcak bir ortam. Yumuşak gün ışığı, dikey 4:5 kadraj.'],
+  ['ortu','Masaya serili','Bu fotoğraftaki örtüyü, ahşap bir masanın üzerine düzgünce serili, deseni ve kenar işi net görünecek şekilde göster. Sade, sıcak bir ev ortamı, yumuşak gün ışığı, dikey 4:5 kadraj.'],
+  ['omuz','Omuzda çanta','Bu fotoğraftaki çantayı, sade krem rengi kıyafetli bir kadının omzunda ya da elinde göster. Yüz kadrajın dışında kalsın. Yumuşak ışık, sade arka plan, dikey 4:5 kadraj.'],
   ['kendi','✍️ Kendim yazayım',''],
 ];
-const VARSAYILAN={GIY:'manken',SOF:'masa',SUS:'masa',KOL:'boyun',BIL:'bilek',TAK:'parmak',AYK:'ayakkabi',DGR:'masa'};
+const VARSAYILAN={GIY:'manken',SOF:'masa',SUS:'masa',KOL:'boyun',BIL:'bilek',TAK:'parmak',AYK:'ayakkabi',EVE:'masa',MOB:'oda',HAL:'zemin',KLM:'zemin',ORT:'ortu',CNT:'omuz',DGR:'masa'};
 let C={id:null,sahne:'manken'};
 async function sahneAc(id){C.id=id;const u=await getir(id);C.sahne=VARSAYILAN[u.tur]||'masa';$('cKod').textContent=u.kod+' · '+u.ad;sahneCiz(u);$('dSahne').showModal();}
 const serbest=()=>C.sahne==='ses'||C.sahne==='kendi';
