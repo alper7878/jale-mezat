@@ -725,5 +725,11 @@ setInterval(guncellemeKontrol,2*60*1000);
   if(n>=5&&(!s||Date.now()-s>7*864e5))setTimeout(()=>toast('Bir haftadır yedek alınmadı · 💾 Yedek'),1500);
 })();
 </script>
+<script id="yayinDenetim">/* Yeni yayın denetimi: Vercel her yayında __YAYIN__ yerine commit kimliğini yazar (araclar/yayin-damga.mjs). Uygulama açılınca ya da yeniden öne gelince yayin.json'a bakar; yeni yayın varsa kendini bir kez yeniler. */
+(function(){var Y='__YAYIN__';if(Y.slice(0,2)==='__')return;
+function bak(){fetch('yayin.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.id||j.id===Y)return;var k='yayin_yenilendi_'+j.id;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var y=function(){location.reload()};if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}).then(y,y)}else y()}).catch(function(){})}
+setTimeout(bak,1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)bak()})})();</script>
+
 </body>
 </html>
