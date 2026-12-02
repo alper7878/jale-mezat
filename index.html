@@ -407,7 +407,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 
 
 <script>
-const SURUM = "1.12.0";
+const SURUM = "1.13.0";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -605,8 +605,9 @@ $('csvBtn').onclick=async()=>{const s=(await hepsi()).filter(u=>u.durum==='satil
    onMask, arkaMask, sahne:{k,x,y,olc,isik:{on,gx,gy}}, tarih}. D: gri derinlik (açık = yakın), Mask: beyaz = ürün. */
 const TJS='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.3';
 // Hazır sahneler: resimleri sahneler/ klasörüne konur; dosyası olmayan listede görünmez
-const SAHNE3B=[['salon','🛋️ Boş salon · akşam','sahneler/salon-aksam.jpg'],['salongun','☀️ Boş salon · gündüz','sahneler/salon-gunduz.jpg'],
-  ['masa','🪵 Ahşap masa','sahneler/ahsap-masa.jpg'],['mermer','⬜ Mermer tezgâh','sahneler/mermer.jpg'],['raf','📚 Beyaz raf','sahneler/beyaz-raf.jpg'],['vitrin','✨ Vitrin','sahneler/vitrin.jpg']];
+// 4. öğe: ürünün tabanının oturacağı yükseklik (0 üst, 1 alt) — zemin, masa üstü, raf, kaide
+const SAHNE3B=[['salon','🛋️ Boş salon · akşam','sahneler/salon-aksam.jpg',.82],['salongun','☀️ Boş salon · gündüz','sahneler/salon-gunduz.jpg',.82],
+  ['masa','🪵 Ahşap masa','sahneler/ahsap-masa.jpg',.72],['mermer','⬜ Mermer tezgâh','sahneler/mermer.jpg',.78],['raf','📚 Beyaz raf','sahneler/beyaz-raf.jpg',.735],['vitrin','✨ Vitrin','sahneler/vitrin.jpg',.81]];
 const B={id:null,on:null,arka:null,hedef:'on',gl:null,raf:0,aci:0,oto:true,sade:true,suruk:null,t0:0,kayit:false,mod:'cevir',ucb:null,var:{}};
 let derinPipe=null,SAMM=null;
 async function derinModel(){if(derinPipe)return derinPipe;
@@ -709,10 +710,10 @@ async function sahneVarBak(){for(const [k,,src] of SAHNE3B){if(B.var[k]!==undefi
 async function kendiSahneler(){return (await ayarGet('sahneler3b'))||[];}
 async function sahne3Ciz(){const sa=B.ucb&&B.ucb.sahne;if(!sa)return;const kendi=await kendiSahneler();
   const l=[['studyo','⚪ Stüdyo']].concat(SAHNE3B.filter(s=>B.var[s[0]]).map(s=>[s[0],s[1]]),kendi.map((s,i)=>['k'+i,'📷 '+s.ad]),[['ekle','＋ Kendi sahnem']]);
-  chipSet($('bSahne'),l,sa.k,async k=>{if(k==='ekle'){bYeniAc();return}sa.k=k;await sahneYukle();sahne3Ciz();sahneKaydet();});}
+  chipSet($('bSahne'),l,sa.k,async k=>{if(k==='ekle'){bYeniAc();return}sa.k=k;zemineOtur(k);await sahneYukle();sahne3Ciz();sahneKaydet();});}
 $('bSahneIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const src=await kucult(await dosyaOku(f),1600);
   const l=await kendiSahneler();l.push({ad:'Sahne '+(l.length+1),src});await ayarSet('sahneler3b',l);
-  B.ucb.sahne.k='k'+(l.length-1);await sahneYukle();sahne3Ciz();sahneKaydet();$('bYeni').classList.add('hidden');toast('Sahne eklendi; başka ürünlerde de kullanılabilir');};
+  B.ucb.sahne.k='k'+(l.length-1);zemineOtur('k');await sahneYukle();sahne3Ciz();sahneKaydet();$('bYeni').classList.add('hidden');toast('Sahne eklendi; başka ürünlerde de kullanılabilir');};
 async function sahneSrc(k){if(k==='studyo')return null;if(k[0]==='k'&&/^k\d+$/.test(k)){const l=await kendiSahneler();return (l[+k.slice(1)]||{}).src||null}
   const s=SAHNE3B.find(x=>x[0]===k);return s?s[2]:null;}
 function modCiz(){chipSet($('bMod'),[['cevir','↔ Çevir'],['tasi','✋ Yerleştir'],['isik','💡 Işığın yeri']],B.mod,k=>{B.mod=k;modCiz();
@@ -827,7 +828,7 @@ async function ucbGoster(ucb){B.ucb=ucb;if(!ucb.sahne)ucb.sahne={k:'studyo',x:.5
   gl.uniform1f(U('E0'),ucb.onE||.5);gl.uniform1f(U('E1'),ucb.arkaE||.5);gl.uniform1f(U('M0'),ucb.onM||.7);gl.uniform1f(U('M1'),ucb.arkaM||ucb.onM||.7);
   gl.uniform1f(U('MK0'),mk0?1:0);gl.uniform1f(U('MK1'),mk1?1:0);gl.uniform1f(U('Z'),.22);
   const C0=nesne?[k0.cx,k0.cy]:[.5,.5],C1=nesne?[k1.cx,k1.cy]:[.5,.5];
-  gl.uniform2f(U('C0'),...C0);gl.uniform2f(U('C1'),...C1);gl.uniform1f(U('BOT'),(nesne?k0.bot:1)-C0[1]);
+  gl.uniform2f(U('C0'),...C0);gl.uniform2f(U('C1'),...C1);B.botOff=(nesne?k0.bot:1)-C0[1];gl.uniform1f(U('BOT'),B.botOff);
   await sahneYukle();
   const uA=U('A'),uS=U('SADE'),uP=U('P'),uK0=U('SK0'),uK1=U('SK1'),uI=U('IS');
   B.t0=performance.now();ucbDur();
@@ -838,6 +839,9 @@ async function ucbGoster(ucb){B.ucb=ucb;if(!ucb.sahne)ucb.sahne={k:'studyo',x:.5
     gl.uniform1f(uA,a*Math.PI/180);gl.uniform1f(uS,B.sade?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
   B.raf=requestAnimationFrame(kare);
   B.SK0=()=>{const o=B.ucb.sahne.olc||1;return [S0[0]*o,S0[1]*o]};}
+// Ürünü sahnenin zeminine/masasına oturt (tabanı o yüksekliğe gelsin)
+function zemineOtur(k){const sa=B.ucb.sahne;if(!B.SK0)return;const s=SAHNE3B.find(x=>x[0]===k);const z=k==='studyo'?.86:(s?s[3]:.86);
+  sa.x=.5;sa.y=Math.min(.95,Math.max(.05,z-(B.botOff||.45)*B.SK0()[1]));}
 function isikKoy(x,y){const sa=B.ucb.sahne,sk=B.SK0();sa.isik.gx=(x-sa.x)/sk[0];sa.isik.gy=(y-sa.y)/sk[1];sa.isik.on=true;secenekCiz();}
 // 8 sn döngü: önde salın (3 sn) → arkaya dön (1 sn) → arkada salın (3 sn) → öne dön (1 sn)
 function otoAci(t,tekYuz){const T=8,x=t%T,ez=k=>k*k*(3-2*k);
