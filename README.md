@@ -7,3 +7,4 @@ Jale'nin Instagram canlı mezatları için telefon uygulaması: ürün fotoğraf
 - `api/` — Vercel fonksiyonları: Instagram girişi (`ig-baglan`, `ig-donus`) ve paylaşım (`ig-paylas`). Görsel paylaşım sırasında geçici olarak Vercel Blob'a yüklenip silinir.
 
 Ortam değişkenleri (Vercel): `IG_APP_ID`, `IG_APP_SECRET`, `TOKEN_KEY`, `BLOB_READ_WRITE_TOKEN`.
+- 🧊 3B görünüm (isteğe bağlı): önden + arkadan fotoğraf → derinlik telefonda hesaplanır (Transformers.js, Depth Anything V2 Small, Apache-2.0) → döndürülebilir görünüm ve 8 sn Instagram videosu. Kayıt `u.ucb` alanında, yine yalnız telefonda.

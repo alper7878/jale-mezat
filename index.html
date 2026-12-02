@@ -192,6 +192,12 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <p>Yayın saatini ve etiketleri <b>⚙️ Ayarlar</b>’dan bir kez yazın; her açıklamaya otomatik eklenir.</p>
     </details>
 
+    <details><summary><span class="ic">🧊</span>3B görünüm (önden + arkadan, döndürülebilir)</summary>
+      <ol><li>Askılıkta ürünün altındaki <b>🧊 3B yap</b>’a dokunun. Ön fotoğraf olarak ürünün fotoğrafı hazır gelir; isterseniz değiştirin.</li>
+      <li><b>Arka</b> kutusunda <b>📷 Çek</b> ile ürünün arkasını çekin. Önü ve arkayı aynı uzaklıktan, ürün ortada, sade bir arka planda çekin.</li>
+      <li><b>✨ 3B yap</b>’a dokunun. İlk seferde derinlik modeli bir kez indirilir (biraz sürer); sonra birkaç saniyede hazır olur. Fotoğraflar telefondan çıkmaz.</li>
+      <li>Ürün önden salınır, arkaya döner. Parmağınızla da çevirebilirsiniz. <b>🎬 Video olarak paylaş</b> 8 saniyelik video yapar; Instagram’da Reels ya da Hikâye olarak paylaşın.</li>
+      <li>Arka plan sade gelir (yalnız ürün görünür). Ürünün bir kısmı silinmişse <b>Arka plan: fotoğraftaki</b>’ye geçin. 3B isteğe bağlıdır; istemediğiniz üründe yapmayın.</li></ol></details>
     <details><summary><span class="ic">✨</span>ChatGPT sahnesi (manken, boyunda kolye…)</summary>
       <ol><li>Askılıkta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin. En baştaki <b>🎤 Konuşarak yaz</b>’a dokunup ne istediğinizi söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”), bitince kırmızı düğmeye dokunun; ya da en sondaki <b>✍️ Kendim yazayım</b> ile yazın. Kendi tarifinize “ürünü değiştirme” uyarısı otomatik eklenir.</li>
       <li><b>Fotoğraf + tarifi ChatGPT’ye gönder</b> → listeden <b>ChatGPT</b>’yi seçin → gönderin.</li>
@@ -326,9 +332,50 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
   <button class="btn hidden" id="cTamam" style="background:#2f9e5b">✓ Tamam</button>
   <p class="hint">Desen, renk ve kusurları orijinalle karşılaştırın; yapay görsel ayrıntıları değiştirebilir.</p>
 </div></dialog>
+<!-- 3B GÖRÜNÜM -->
+<dialog id="d3b"><div class="dlg">
+  <h2><span>🧊 3B görünüm</span><button class="x" data-close>✕</button></h2>
+  <div class="code" id="bKod"></div>
+  <div id="bKur">
+    <p class="hint" style="margin-bottom:8px">Ürünün <b>önden</b> ve <b>arkadan</b> birer fotoğrafı yeter. En iyi sonuç: aynı uzaklıktan, ürün ortada, sade bir arka planda (askı, düz duvar, masa).</p>
+    <div class="b3sec">
+      <div><div class="b3kut" id="bOnKut"><img id="bOnImg" alt=""><span>Ön</span></div>
+        <div class="btns"><button class="btn sm" data-b3="on" data-k="kamera">📷 Çek</button><button class="btn sm alt" data-b3="on" data-k="galeri">🖼️ Seç</button></div></div>
+      <div><div class="b3kut" id="bArkaKut"><img id="bArkaImg" alt=""><span>Arka</span></div>
+        <div class="btns"><button class="btn sm" data-b3="arka" data-k="kamera">📷 Çek</button><button class="btn sm alt" data-b3="arka" data-k="galeri">🖼️ Seç</button></div></div>
+    </div>
+    <input type="file" id="bKameraIn" accept="image/*" capture="environment" class="hidden">
+    <input type="file" id="bGaleriIn" accept="image/*" class="hidden">
+    <button class="btn" id="bYap" style="background:linear-gradient(90deg,#0f5257,#3a8f8a)">✨ 3B yap</button>
+    <p class="hint" id="bDurum">Arka fotoğraf olmadan da olur; o zaman ürün yalnız önden, derinlikli döner.</p>
+  </div>
+  <div id="bGor" class="hidden">
+    <canvas class="out" id="bCv" width="720" height="900" style="touch-action:none"></canvas>
+    <p class="hint">Parmağınızla sağa sola çevirin.</p>
+    <div class="chips" id="bSecenek"></div>
+    <div class="btns">
+      <button class="btn" id="bVideo" style="background:linear-gradient(90deg,#c13584,#e1306c,#f77737)">🎬 Video olarak paylaş</button>
+    </div>
+    <div class="btns">
+      <button class="btn sm ghost" id="bDegis">Fotoğrafları değiştir</button>
+      <button class="btn sm red" id="bSil" style="flex:0 0 auto">🗑️ 3B’yi sil</button>
+    </div>
+    <p class="hint" id="bVidNot">Video 8 saniye: önden salınır, arkaya döner, öne geri gelir. Instagram’da Reels ya da Hikâye olarak paylaşılabilir.</p>
+  </div>
+  <p class="hint">Derinlik bu telefonda hesaplanır; fotoğraflar hiçbir yere gönderilmez. İlk seferde derinlik modeli (yaklaşık 25–50 MB) bir kez indirilir.</p>
+</div></dialog>
+<style>
+.b3sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.b3kut{position:relative;aspect-ratio:4/5;border-radius:12px;background:var(--sage) center/cover no-repeat;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.b3kut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.b3kut.var img{display:block}
+.b3kut span{position:relative;background:#0f5257cc;color:#fff;font-weight:700;border-radius:10px;padding:2px 10px;font-size:13px;align-self:flex-start;margin-top:8px}
+.b3sec .btns{margin-top:6px}
+</style>
+
 
 <script>
-const SURUM = "1.10.0";
+const SURUM = "1.11.0";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -473,7 +520,8 @@ async function listeCiz(){
       <div class="seg">${segHTML(u.durum,k=>`kartDurum('${u.id}','${k}')`)}</div>
       <div class="btns" style="margin-top:6px">
         ${img?`<button class="btn sm" onclick="kartAc('${u.id}')">📸 Instagram görseli</button>
-               <button class="btn sm alt" onclick="sahneAc('${u.id}')">✨ ChatGPT sahnesi</button>`:
+               <button class="btn sm alt" onclick="sahneAc('${u.id}')">✨ ChatGPT sahnesi</button>
+               <button class="btn sm ${u.ucb?'':'ghost'}" onclick="ucbAc('${u.id}')">🧊 3B${u.ucb?' görünüm':' yap'}</button>`:
               `<button class="btn sm alt" onclick="duzenle('${u.id}')">📷 Fotoğraf ekle</button>`}
         ${u.durum==='satildi'?`<button class="btn sm ghost" onclick="satAc('${u.id}')">Alıcı / fiyatı düzenle</button>`:''}
         <button class="btn sm ghost" onclick="duzenle('${u.id}')">Düzenle</button>
@@ -518,6 +566,134 @@ $('csvBtn').onclick=async()=>{const s=(await hepsi()).filter(u=>u.durum==='satil
   const r=[['Kod','Ürün','Tür','Ölçü','Açılış','Satış','Alıcı','Tarih','Ödendi','Kargo','Not']].concat(s.map(u=>[u.kod,u.ad,turBul(u.tur).ad,u.olcu,u.fiyat,u.satisFiyat,u.alici,new Date(u.satisTarih).toLocaleDateString('tr-TR'),u.odendi?'Evet':'Hayır',u.kargo?'Evet':'Hayır',u.adres]));
   const csv=String.fromCharCode(65279)+r.map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join(String.fromCharCode(13,10));
   indir(new Blob([csv],{type:'text/csv'}),'jale-mezat-satislar.csv');};
+
+/* ---------- 3B görünüm (önden + arkadan fotoğraf → derinlikli döndürme) ----------
+   Derinlik haritası telefonda hesaplanır (Transformers.js + Depth Anything V2 Small, Apache-2.0); fotoğraf dışarı gitmez.
+   Kayıt: u.ucb = {on, arka, onD, arkaD, onE, arkaE, sade, tarih}  (D = gri derinlik, açık = yakın; E = ürün/arka plan eşiği) */
+const B={id:null,on:null,arka:null,hedef:'on',gl:null,raf:0,aci:0,oto:true,sade:true,suruk:null,t0:0,kayit:false};
+let derinPipe=null;
+async function derinModel(){if(derinPipe)return derinPipe;
+  const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.3');
+  const dene=async(o)=>T.pipeline('depth-estimation','onnx-community/depth-anything-v2-small',o);
+  try{derinPipe=navigator.gpu?await dene({device:'webgpu',dtype:'fp32'}):await dene({dtype:'q8'})}
+  catch(e){derinPipe=await dene({dtype:'q8'})}
+  return derinPipe;}
+async function derinlikHesapla(dataUrl){
+  if(window.__derinTest)return window.__derinTest(dataUrl);
+  const p=await derinModel();const kucuk=await kucult(dataUrl,640);const o=await p(kucuk);
+  const c=o.depth.toCanvas();const s=Math.min(1,384/Math.max(c.width,c.height));const k=document.createElement('canvas');
+  k.width=Math.round(c.width*s);k.height=Math.round(c.height*s);k.getContext('2d').drawImage(c,0,0,k.width,k.height);return k.toDataURL('image/jpeg',.9);}
+// Otsu eşiği: ürün (yakın) ile arka planı (uzak) ayıran derinlik değeri
+async function esikBul(dUrl){const im=await resimYukle(dUrl);const c=document.createElement('canvas');c.width=96;c.height=Math.round(96*im.height/im.width);
+  const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height).data;const h=new Array(256).fill(0);
+  for(let i=0;i<d.length;i+=4)h[d[i]]++;const n=d.length/4;let top=0;for(let i=0;i<256;i++)top+=i*h[i];
+  let sB=0,wB=0,en=0,esik=128;for(let t=0;t<256;t++){wB+=h[t];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=t*h[t];
+    const mB=sB/wB,mF=(top-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>en){en=v;esik=t}}
+  let ts=0,tn=0;for(let i=esik;i<256;i++){ts+=i*h[i];tn+=h[i]}
+  return {e:esik/255,m:tn?ts/tn/255:.7};}
+async function ucbAc(id){B.id=id;const u=await getir(id);$('bKod').textContent=u.kod+' · '+u.ad;
+  if(u.ucb){B.on=u.ucb.on;B.arka=u.ucb.arka;B.sade=u.ucb.sade!==false;ucbGoster(u.ucb)}
+  else{B.on=anaGorsel(u)||null;B.arka=null;ucbKurGoster()}
+  $('d3b').showModal();}
+function ucbKurGoster(){ucbDur();$('bKur').classList.remove('hidden');$('bGor').classList.add('hidden');
+  [['on','bOnKut','bOnImg'],['arka','bArkaKut','bArkaImg']].forEach(([k,kut,img])=>{$(kut).classList.toggle('var',!!B[k]);if(B[k])$(img).src=B[k];});
+  $('bDurum').textContent=B.arka?'Hazır. “3B yap”a dokunun.':'Arka fotoğraf olmadan da olur; o zaman ürün yalnız önden, derinlikli döner.';}
+document.querySelectorAll('[data-b3]').forEach(b=>b.onclick=()=>{B.hedef=b.dataset.b3;$(b.dataset.k==='kamera'?'bKameraIn':'bGaleriIn').click();});
+async function ucbFoto(e){const f=e.target.files[0];e.target.value='';if(!f)return;B[B.hedef]=await kucult(await dosyaOku(f));ucbKurGoster();}
+$('bKameraIn').onchange=ucbFoto;$('bGaleriIn').onchange=ucbFoto;
+$('bYap').onclick=async()=>{if(!B.on){toast('Önce ön fotoğrafı ekleyin');return;}
+  const btn=$('bYap');btn.disabled=true;
+  try{$('bDurum').textContent=derinPipe||window.__derinTest?'Derinlik hesaplanıyor…':'Derinlik modeli hazırlanıyor (ilk seferde biraz sürer)…';
+    const onD=await derinlikHesapla(B.on);$('bDurum').textContent='Ön tamam'+(B.arka?', arka hesaplanıyor…':'');
+    const arkaD=B.arka?await derinlikHesapla(B.arka):null;
+    const eO=await esikBul(onD),eA=arkaD?await esikBul(arkaD):{e:.5,m:.7};
+    const ucb={on:B.on,arka:B.arka,onD,arkaD,onE:eO.e,onM:eO.m,arkaE:eA.e,arkaM:eA.m,sade:true,tarih:Date.now()};
+    const u=await getir(B.id);u.ucb=ucb;await yaz(u);B.sade=true;ucbGoster(ucb);toast('🧊 3B görünüm hazır: '+u.kod);listeCiz();}
+  catch(err){console.error(err);$('bDurum').textContent='Derinlik hesaplanamadı. İnternet bağlantısını kontrol edip tekrar deneyin (model ilk seferde indirilir).';}
+  finally{btn.disabled=false;}};
+$('bDegis').onclick=()=>ucbKurGoster();
+$('bSil').onclick=async()=>{if(!confirm('3B görünüm silinsin mi? Ürün ve fotoğrafı kalır.'))return;const u=await getir(B.id);delete u.ucb;await yaz(u);ucbDur();$('d3b').close();toast('3B görünüm silindi');listeCiz();};
+$('d3b').addEventListener('close',ucbDur);
+function ucbDur(){cancelAnimationFrame(B.raf);B.raf=0;}
+function secenekCiz(){chipSet($('bSecenek'),[['oto',B.oto?'⏸ Otomatik dönüş':'▶ Otomatik dönüş'],['sade',B.sade?'✓ Arka plan sade':'Arka plan: fotoğraftaki']],'',k=>{
+  if(k==='oto'){B.oto=!B.oto;B.t0=performance.now()-B.aci/45*1000}
+  if(k==='sade'){B.sade=!B.sade;getir(B.id).then(u=>{if(u.ucb){u.ucb.sade=B.sade;yaz(u)}})}
+  secenekCiz();});}
+const UVS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const UFS=`precision mediump float;varying vec2 v;
+uniform sampler2D I0;uniform sampler2D D0;uniform sampler2D I1;uniform sampler2D D1;
+uniform float A;uniform float E0;uniform float E1;uniform float M0;uniform float M1;uniform float SADE;uniform vec2 S0;uniform vec2 S1;uniform float Z;
+vec4 yuz(sampler2D I,sampler2D D,float a,float e,float m,vec2 S){
+  float c=max(cos(a),.08),s=sin(a);
+  vec2 q=(v-.5)/S;            // kutu → resim koordinatı (ortalı, sığdırılmış)
+  float x=q.x/c;float zz=Z*smoothstep(1.45,.95,abs(a)); // yana yaklaştıkça derinlik etkisi azalır (katlanma olmasın)
+  for(int i=0;i<5;i++){float d=texture2D(D,vec2(x,q.y)+.5).r;x=(q.x-(d-m)*zz*s)/c;}
+  vec2 u=vec2(x,q.y)+.5;
+  if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec4(0.);
+  float d=texture2D(D,u).r;
+  float al=SADE>.5?smoothstep(e-.04,e+.04,d):1.;
+  vec3 col=texture2D(I,u).rgb*(.82+.18*c);  // yana dönünce hafif gölgelenir
+  return vec4(col,al);}
+void main(){
+  vec3 bg=mix(vec3(.96,.95,.93),vec3(.86,.84,.80),v.y);
+  float r=length((v-vec2(.5,.93))*vec2(1.,5.));bg*=1.-.18*smoothstep(.55,0.,r); // zemin gölgesi
+  float a=A;
+  float wf=1.-smoothstep(1.25,1.9,abs(a));          // ön yüz görünürlüğü
+  vec4 f=yuz(I0,D0,clamp(a,-1.55,1.55),E0,M0,S0);
+  vec3 o=mix(bg,f.rgb,f.a*wf);
+  float b=a>0.?a-3.14159:a+3.14159;
+  vec4 k=yuz(I1,D1,clamp(b,-1.55,1.55),E1,M1,S1);
+  float wb=(1.-wf);
+  o=mix(o,k.rgb,k.a*wb);
+  gl_FragColor=vec4(o,1.);}`;
+async function ucbGoster(ucb){$('bKur').classList.add('hidden');$('bGor').classList.remove('hidden');secenekCiz();
+  const cv=$('bCv');let gl=B.gl;
+  if(!gl){gl=cv.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:false});if(!gl){toast('Bu cihaz 3B çizimi desteklemiyor');return;}B.gl=gl;
+    const sh=(t,k)=>{const o=gl.createShader(t);gl.shaderSource(o,k);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,UVS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,UFS));gl.linkProgram(pr);gl.useProgram(pr);B.pr=pr;
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+    B.tx=[0,1,2,3].map(()=>gl.createTexture());
+    cv.onpointerdown=e=>{B.suruk={x:e.clientX,a:B.aci};cv.setPointerCapture(e.pointerId)};
+    cv.onpointermove=e=>{if(!B.suruk)return;B.aci=B.suruk.a+(e.clientX-B.suruk.x)*0.6;B.oto=false;secenekCiz()};
+    cv.onpointerup=cv.onpointercancel=()=>{B.suruk=null};}
+  const pr=B.pr,U=k=>gl.getUniformLocation(pr,k);
+  const [i0,d0]=await Promise.all([resimYukle(ucb.on),resimYukle(ucb.onD)]);
+  const [i1,d1]=ucb.arka?await Promise.all([resimYukle(ucb.arka),resimYukle(ucb.arkaD)]):[i0,d0];
+  [i0,d0,i1,d1].forEach((im,n)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,B.tx[n]);
+    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);});
+  ['I0','D0','I1','D1'].forEach((k,n)=>gl.uniform1i(U(k),n));
+  const sig=im=>{const ab=cv.width/cv.height,ai=im.width/im.height,k=.86;return ai>ab?[k,k*ab/ai]:[k*ai/ab,k]};
+  gl.uniform2f(U('S0'),...sig(i0));gl.uniform2f(U('S1'),...sig(i1));
+  gl.uniform1f(U('E0'),ucb.onE||.5);gl.uniform1f(U('E1'),ucb.arkaE||.5);gl.uniform1f(U('M0'),ucb.onM||.7);gl.uniform1f(U('M1'),ucb.arkaM||ucb.onM||.7);gl.uniform1f(U('Z'),.22);
+  const uA=U('A'),uS=U('SADE');const tekYuz=!ucb.arka;
+  B.t0=performance.now();ucbDur();
+  const kare=now=>{B.raf=requestAnimationFrame(kare);if(B.oto)B.aci=otoAci((now-B.t0)/1000,tekYuz);
+    let a=((B.aci%360)+540)%360-180;if(tekYuz)a=Math.max(-55,Math.min(55,a));
+    gl.uniform1f(uA,a*Math.PI/180);gl.uniform1f(uS,B.sade?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
+  B.raf=requestAnimationFrame(kare);}
+// 8 sn döngü: önde salın (3 sn) → arkaya dön (1 sn) → arkada salın (3 sn) → öne dön (1 sn)
+function otoAci(t,tekYuz){const T=8,x=t%T,ez=k=>k*k*(3-2*k);
+  if(tekYuz)return Math.sin(t*2*Math.PI/4)*35;
+  if(x<3)return Math.sin(x/3*2*Math.PI)*28;
+  if(x<4)return ez(x-3)*180;
+  if(x<7)return 180+Math.sin((x-4)/3*2*Math.PI)*28;
+  return 180+ez(x-7)*180;}
+$('bVideo').onclick=async()=>{if(B.kayit)return;const cv=$('bCv');
+  if(!cv.captureStream||!window.MediaRecorder){toast('Bu cihaz video kaydını desteklemiyor');return;}
+  const tip=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  if(!tip){toast('Bu cihaz video kaydını desteklemiyor');return;}
+  B.kayit=true;B.oto=true;B.t0=performance.now();secenekCiz();const parca=[];
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:tip,videoBitsPerSecond:6e6});
+  rec.ondataavailable=e=>{if(e.data.size)parca.push(e.data)};
+  const btn=$('bVideo');btn.disabled=true;let k=8;btn.textContent='🎬 Kaydediliyor… '+k;
+  const say=setInterval(()=>{k--;btn.textContent='🎬 Kaydediliyor… '+Math.max(k,0)},1000);
+  rec.onstop=async()=>{clearInterval(say);B.kayit=false;btn.disabled=false;btn.textContent='🎬 Video olarak paylaş';
+    const u=await getir(B.id);const uz=tip.includes('mp4')?'mp4':'webm';
+    await paylas(new Blob(parca,{type:tip.split(';')[0]}),`${u.kod}-3b.${uz}`,u.kod+' · '+u.ad);};
+  rec.start(250);setTimeout(()=>rec.stop(),8000);};
 
 /* ---------- Instagram görseli ---------- */
 const FORMATLAR=[{k:'post',ad:'Gönderi (4:5)',w:1080,h:1350},{k:'story',ad:'Hikâye (9:16)',w:1080,h:1920},{k:'kare',ad:'Kare (1:1)',w:1080,h:1080}];
