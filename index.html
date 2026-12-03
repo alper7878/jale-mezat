@@ -472,7 +472,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 
 
 <script>
-const SURUM = "1.14.0";
+const SURUM = "1.14.1";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -491,6 +491,7 @@ const TURLER = [
   {k:'KLM', ad:'Kilim', olcu:'Ölçü', ph:'ör. 120 × 180 cm'},
   {k:'ORT', ad:'Örtü', olcu:'Ölçü', ph:'ör. 150 × 220 cm'},
   {k:'CNT', ad:'Çanta', olcu:'Ölçü', ph:'ör. 30 × 22 cm'},
+  {k:'ELK', ad:'Elektronik', olcu:'Marka / model', ph:'ör. Philips, 2 yıllık, çalışıyor'},
   {k:'DGR', ad:'Diğer', olcu:'Ölçü', ph:''},
 ];
 const turBul = k => TURLER.find(t=>t.k===k) || TURLER[TURLER.length-1];
@@ -1170,7 +1171,7 @@ const SAHNELER=[
   ['omuz','Omuzda çanta','Bu fotoğraftaki çantayı, sade krem rengi kıyafetli bir kadının omzunda ya da elinde göster. Yüz kadrajın dışında kalsın. Yumuşak ışık, sade arka plan, dikey 4:5 kadraj.'],
   ['kendi','✍️ Kendim yazayım',''],
 ];
-const VARSAYILAN={GIY:'manken',SOF:'masa',SUS:'masa',KOL:'boyun',BIL:'bilek',TAK:'parmak',AYK:'ayakkabi',EVE:'masa',MOB:'oda',HAL:'zemin',KLM:'zemin',ORT:'ortu',CNT:'omuz',DGR:'masa'};
+const VARSAYILAN={GIY:'manken',SOF:'masa',SUS:'masa',KOL:'boyun',BIL:'bilek',TAK:'parmak',AYK:'ayakkabi',EVE:'masa',MOB:'oda',HAL:'zemin',KLM:'zemin',ORT:'ortu',CNT:'omuz',ELK:'masa',DGR:'masa'};
 let C={id:null,sahne:'manken'};
 async function sahneAc(id){C.id=id;const u=await getir(id);C.sahne=VARSAYILAN[u.tur]||'masa';$('cKod').textContent=u.kod+' · '+u.ad;sahneCiz(u);$('dSahne').showModal();}
 const serbest=()=>C.sahne==='ses'||C.sahne==='kendi';
