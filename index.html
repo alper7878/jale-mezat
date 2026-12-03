@@ -100,7 +100,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
   <!-- ÜRÜN EKLE -->
   <section id="v-ekle" class="view">
     <div class="card">
-      <button class="btn ghost hidden" id="geriBtn" style="margin:0 0 10px;width:auto;padding:8px 14px">← Geri (Askılık)</button>
+      <button class="btn ghost hidden" id="geriBtn" style="margin:0 0 10px;width:auto;padding:8px 14px">← Geri (Raf)</button>
       <h2 id="ekleBaslik">Yeni ürün</h2>
       <div class="row">
         <button class="btn" id="kameraBtn">📷 Kamerayla çek</button>
@@ -126,7 +126,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <input id="fKusur" placeholder="ör. Etekte küçük iz var">
       <label>Durum</label>
       <div class="seg" id="fDurum" style="margin-top:0"></div>
-      <button class="btn" id="kaydetBtn">Askılığa kaydet</button>
+      <button class="btn" id="kaydetBtn">Rafa kaydet</button>
       <button class="btn ghost hidden" id="vazgecBtn">Düzenlemeyi bırak</button>
     </div>
   </section>
@@ -163,7 +163,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <ol><li><b>＋ Ürün ekle</b> → <b>📷 Kamerayla çek</b> (veya <b>Galeriden seç</b>).</li>
       <li>Ürün türünü seçin: Giyim, Ayakkabı, Kolye, Bileklik, Takı, Sofra, Süs eşyası, Ev eşyası, Mobilya, Halı, Kilim, Örtü, Çanta…</li>
       <li>Adını yazın. Beden/ölçü, açılış fiyatı, not ve kusur isteğe bağlıdır.</li>
-      <li>Durumu seçin (genelde <b>🟢 Satışta</b>) → <b>Askılığa kaydet</b>.</li></ol>
+      <li>Durumu seçin (genelde <b>🟢 Satışta</b>) → <b>Rafa kaydet</b>.</li></ol>
       <p>Uygulama ürüne otomatik kod verir: <b>J-GIY-001</b> (giyim), <b>J-KOL-001</b> (kolye), <b>J-SUS-001</b> (süs)… Kodu küçük bir kâğıda yazıp ürüne/askıya takın; canlı yayında ve kargoda hep bu kodu kullanın.</p>
     </details>
 
@@ -174,8 +174,8 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <li>Takı ve parlak tabaklarda mat bir örtü üstünde çekin.</li></ul>
     </details>
 
-    <details><summary><span class="ic">👗</span>Askılık ve durumlar</summary>
-      <p>Askılıkta bütün ürünler kodlarıyla görünür. Üstteki sekmelerle <b>Satışta / Satıldı / Çekilen / Hepsi</b> arasında geçin; arama kutusuna kod, ürün adı veya alıcı yazabilirsiniz.</p>
+    <details><summary><span class="ic">👗</span>Raf ve durumlar</summary>
+      <p>Rafta bütün ürünler kodlarıyla görünür. Üstteki sekmelerle <b>Satışta / Satıldı / Çekilen / Hepsi</b> arasında geçin; arama kutusuna kod, ürün adı veya alıcı yazabilirsiniz.</p>
       <ul><li><b>🟢 Satışta</b>: mezatta satılacak.</li>
       <li><b>🔴 Satıldı</b>: dokununca alıcının Instagram adını ve son fiyatı sorar.</li>
       <li><b>⚪ Çekildi</b>: satmaktan vazgeçtiniz. Ürün ve kodu silinmez; istediğinizde tekrar <b>Satışta</b> yapabilirsiniz.</li></ul>
@@ -183,7 +183,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
     </details>
 
     <details><summary><span class="ic ic-ig">📸</span>Instagram görseli ve paylaşma</summary>
-      <ol><li>Askılıkta ürünün altındaki <b>📸 Instagram görseli</b>’ne dokunun.</li>
+      <ol><li>Rafta ürünün altındaki <b>📸 Instagram görseli</b>’ne dokunun.</li>
       <li><b>Paylaşım yeri</b>: Gönderi (4:5), Hikâye (9:16) veya Kare.</li>
       <li><b>Görünüm</b>: <b>Stüdyo</b> fotoğrafı aydınlatır, sade çerçeveye koyar. <b>Orijinal</b> olduğu gibi kullanır.</li>
       <li><b>Yazı</b>: Yazısız, Sadece fiyat, Sadece not, Fiyat ve not ya da Ayrıntılı kart.</li>
@@ -193,7 +193,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
     </details>
 
     <details open><summary><span class="ic">🔄</span>Fotoğraflar ve dönüş (en kolay yol)</summary>
-      <ol><li>Askılıkta ürünün altındaki yeşil <b>🔄 Fotoğraflar · dönüş</b> düğmesine dokunun.</li>
+      <ol><li>Rafta ürünün altındaki yeşil <b>🔄 Fotoğraflar · dönüş</b> düğmesine dokunun.</li>
       <li>Ekran sırayla söyler: <b>Önden</b>, <b>Yandan</b>, <b>Arkadan</b>, <b>Öbür yandan</b>, <b>Yakından</b>. Her adımda büyük <b>📷 Çek</b>’e dokunun. Ürünü her seferinde çeyrek tur çevirin; telefon aynı yerde kalsın.</li>
       <li>Ürünün fotoğrafı zaten varsa ilk adımda görünür: iyiyse <b>✓ Bu iyi, sonraki</b>. İstemediğiniz adımı <b>Atla</b> ile geçin; iki fotoğraf da yeter.</li>
       <li>Bitince uygulama arka planı kendisi temizler, ürünü sade bir zemine koyar ve döndürür.</li>
@@ -213,7 +213,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <li>Cam bardak gibi saydam ürünleri düz, açık renk bir zeminin önünde çekin; içinden eski arka plan görünmesin. Ürün fotoğrafınız değişmez, sadece sahnesi değişir.</li>
       <li>Arka plan sade gelir (yalnız ürün görünür). Ürünün bir kısmı silinmişse <b>🎯 Ürünü seç</b> ile seçin ya da <b>Arka plan: fotoğraftaki</b>’ye geçin. 3B isteğe bağlıdır; istemediğiniz üründe yapmayın.</li></ol></details>
     <details><summary><span class="ic">✨</span>ChatGPT sahnesi (manken, boyunda kolye…)</summary>
-      <ol><li>Askılıkta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin. En baştaki <b>🎤 Konuşarak yaz</b>’a dokunup ne istediğinizi söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”), bitince kırmızı düğmeye dokunun; ya da en sondaki <b>✍️ Kendim yazayım</b> ile yazın. Kendi tarifinize “ürünü değiştirme” uyarısı otomatik eklenir.</li>
+      <ol><li>Rafta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin. En baştaki <b>🎤 Konuşarak yaz</b>’a dokunup ne istediğinizi söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”), bitince kırmızı düğmeye dokunun; ya da en sondaki <b>✍️ Kendim yazayım</b> ile yazın. Kendi tarifinize “ürünü değiştirme” uyarısı otomatik eklenir.</li>
       <li><b>Fotoğraf + tarifi ChatGPT’ye gönder</b> → listeden <b>ChatGPT</b>’yi seçin → gönderin.</li>
       <li>Çıkan görseli telefona kaydedin.</li>
       <li>Jale Mezat’a dönüp <b>Hazır görseli bu ürüne ekle</b> → kaydettiğiniz görseli seçin.</li></ol>
@@ -224,7 +224,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <ol><li>Bir gün önce hikâyede birkaç ürünü kodu, fiyatı ve yayın saatiyle paylaşın.</li>
       <li>Yayın başında kuralları söyleyin: teklif artışı, kazananın nasıl belirlendiği, ödeme süresi.</li>
       <li>Yayın sırasında telefonda uygulama değiştirmeyin; satılanları bir kâğıda <b>kod · alıcı · fiyat</b> olarak yazın (ör. J-GIY-012 · @ayse · 450).</li>
-      <li>Yayın bitince Askılık’ta her ürüne <b>🔴 Satıldı</b> deyip alıcıyı ve fiyatı girin.</li></ol>
+      <li>Yayın bitince Raf’ta her ürüne <b>🔴 Satıldı</b> deyip alıcıyı ve fiyatı girin.</li></ol>
     </details>
 
     <details><summary><span class="ic">📒</span>Satışlar, ödeme ve kargo</summary>
@@ -282,7 +282,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 
 <nav>
   <button data-v="ekle" class="on"><b>＋</b>Ürün ekle</button>
-  <button data-v="askilik"><b>👗</b>Askılık</button>
+  <button data-v="askilik"><b>👗</b>Raf</button>
   <button data-v="defter"><b>📒</b>Satışlar</button>
   <button data-v="kilavuz"><b>❓</b>Kılavuz</button>
   <button data-v="yedek"><b>⚙️</b>Ayarlar</button>
@@ -472,7 +472,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 
 
 <script>
-const SURUM = "1.14.1";
+const SURUM = "1.14.2";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -549,7 +549,7 @@ async function fotoAl(e){const f=e.target.files[0];e.target.value='';if(!f)retur
   $('prevNot').textContent='Fotoğraf hazırlanıyor…';
   try{yeniFoto=await kucult(await dosyaOku(f));$('prevImg').src=yeniFoto;$('prev').style.display='block';
     $('prevNot').innerHTML='✓ Fotoğraf alındı. Ürün adını yazıp <b>Fotoğraflı ürünü kaydet</b>’e dokunun.';
-    $('kaydetBtn').textContent=duzenId?'Değişiklikleri kaydet':'Fotoğraflı ürünü askılığa kaydet';$('fAd').focus();}
+    $('kaydetBtn').textContent=duzenId?'Değişiklikleri kaydet':'Fotoğraflı ürünü rafa kaydet';$('fAd').focus();}
   catch(err){$('prevNot').textContent='Fotoğraf açılamadı, tekrar deneyin.';}}
 $('kameraIn').onchange=fotoAl;$('galeriIn').onchange=fotoAl;
 
@@ -580,7 +580,7 @@ function yedekGorCiz(u,orjinalAcik){const d=$('yedekGor');
   const k=$('yedekKullan');if(k)k.onclick=async e=>{e.preventDefault();const t=Date.now();if(son)u.fotoTarih=t;else u.sahneTarih=t;await yaz(u);$('prevImg').src=anaGorsel(u);yedekGorCiz(u,false);toast('Görsel değiştirildi; diğeri yedekte');};}
 function formTemizle(){$('yedekGor').classList.add('hidden');['fAd','fOlcu','fFiyat','fNot','fKusur'].forEach(i=>$(i).value='');yeniFoto=null;duzenId=null;
   $('prev').style.display='none';$('prevNot').textContent='Fotoğraf isteğe bağlı, sonra da eklenebilir.';
-  $('kaydetBtn').textContent='Askılığa kaydet';$('ekleBaslik').textContent='Yeni ürün';$('vazgecBtn').classList.add('hidden');$('geriBtn').classList.add('hidden');secDurum='satista';fDurumCiz();}
+  $('kaydetBtn').textContent='Rafa kaydet';$('ekleBaslik').textContent='Yeni ürün';$('vazgecBtn').classList.add('hidden');$('geriBtn').classList.add('hidden');secDurum='satista';fDurumCiz();}
 $('vazgecBtn').onclick=()=>{formTemizle();git('askilik');};
 $('geriBtn').onclick=()=>{formTemizle();git('askilik');};
 async function duzenle(id){const u=await getir(id);duzenId=id;secTur=u.tur;turChipCiz();secDurum=u.durum||'satista';fDurumCiz();
@@ -590,7 +590,7 @@ async function duzenle(id){const u=await getir(id);duzenId=id;secTur=u.tur;turCh
   yedekGorCiz(u,false);
   $('ekleBaslik').textContent='Düzenle · '+u.kod;$('kaydetBtn').textContent='Değişiklikleri kaydet';$('vazgecBtn').classList.remove('hidden');$('geriBtn').classList.remove('hidden');git('ekle');}
 
-/* ---------- Askılık ---------- */
+/* ---------- Raf ---------- */
 let filtre='satista';
 function durumChipCiz(liste){const say=k=>liste.filter(u=>k==='hepsi'||u.durum===k).length;
   $('durumChips').innerHTML=[['satista','Satışta'],['satildi','Satıldı'],['cekildi','Çekilen'],['hepsi','Hepsi']]
