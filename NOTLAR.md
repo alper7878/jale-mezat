@@ -25,3 +25,4 @@
 ## Günlük
 - 2026-12-04: Not dosyası oluşturuldu (konuşmalardan derlendi).
 - 2026-12-04: Claude becerileri eklendi (.claude/skills; uygulamada görünmez, .vercelignore): jale-mezat-yayin proje-notlari 
+- 04.12.2026: KURULUM.md (veri kaynakları, anahtar ADLARI, yeniden kurulum) eklendi; katalog + görev yedekleri uygulama-sablonu'nda (UYGULAMALAR.md, gorevler/).
