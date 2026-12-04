@@ -11,7 +11,7 @@ Kullanıcının bütün uygulamaları aynı iskeleti paylaşır: tek sayfa `inde
 ## 1. Kısa sorular (tek mesajda)
 - Uygulama ne yapacak (1–2 cümle), adı, ana rengi (yoksa öner).
 - Repo adı (küçük harf, tire: `santiye-kontrol`). **Repoyu kullanıcı açar** (GitHub'da, boş: README/.gitignore/lisans yok, Private); Claude repo oluşturamaz.
-- Şablon reposu varsa (`alper7878/uygulama-sablonu`, "Template repository") kullanıcı oradan "Use this template" ile de açabilir; o zaman 3. adımda yalnız yer tutucuları doldur.
+- Şablon reposu varsa (`alper7878/uygulama-sablonu`, "Template repository") kullanıcı oradan "Use this template" ile de açabilir; o zaman 3. adımda `kur.py` yerine repo kökünde `python3 araclar/doldur.py --ad ... --kisa ... --renk ... --aciklama ... --repo ...` çalıştır (yer tutucular + simgeler); beceriler ve dosyalar zaten gelir.
 
 ## 2. Repoyu bağla
 `add_repo` (owner, repo, access: push) → verilen komutla klonla → `register_repo_root`.
