@@ -43,6 +43,10 @@ textarea{min-height:64px;resize:vertical}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
 .chip{flex:none;border:1px solid var(--sage2);background:#fff;border-radius:99px;padding:7px 12px;font-size:14px;color:var(--ink)}
 .chip.on{background:var(--tq);color:#fff;border-color:var(--tq)}
+#cManken{border:1px solid var(--sage2);border-radius:14px;padding:4px 12px 10px;margin:4px 0 10px;background:#fff}
+#cManken label{display:block;margin:10px 0 6px}
+#cManken .chips{flex-wrap:wrap;overflow:visible;margin-bottom:0;padding-bottom:0}
+#cManken .chip{padding:9px 14px;font-size:15px}
 .prev{margin-top:10px;border-radius:12px;overflow:hidden;background:var(--sage);display:none}
 .prev img{width:100%;display:block;max-height:360px;object-fit:contain}
 .ok{background:#e4f1e8;color:var(--ok);padding:9px 12px;border-radius:10px;font-size:14px;margin-top:8px}
@@ -213,7 +217,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
       <li>Cam bardak gibi saydam ürünleri düz, açık renk bir zeminin önünde çekin; içinden eski arka plan görünmesin. Ürün fotoğrafınız değişmez, sadece sahnesi değişir.</li>
       <li>Arka plan sade gelir (yalnız ürün görünür). Ürünün bir kısmı silinmişse <b>🎯 Ürünü seç</b> ile seçin ya da <b>Arka plan: fotoğraftaki</b>’ye geçin. 3B isteğe bağlıdır; istemediğiniz üründe yapmayın.</li></ol></details>
     <details><summary><span class="ic">✨</span>ChatGPT sahnesi (manken, boyunda kolye…)</summary>
-      <ol><li>Rafta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin. En baştaki <b>🎤 Konuşarak yaz</b>’a dokunup ne istediğinizi söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”), bitince kırmızı düğmeye dokunun; ya da en sondaki <b>✍️ Kendim yazayım</b> ile yazın. Kendi tarifinize “ürünü değiştirme” uyarısı otomatik eklenir.</li>
+      <ol><li>Rafta <b>✨ ChatGPT sahnesi</b>’ne dokunun. Ürüne uygun sahne seçili gelir (elbise → manken, kolye → boyun, süs → ışıklı masa). İsterseniz değiştirin. <b>Vitrin mankeninde</b> seçiliyken alttaki kutudan dokunarak seçin: manken kadın mı erkek mi, ürün üst mü alt mı, mankenin boş kalan kısmı boş mu kalsın yoksa giydirilsin mi (pantolon/etek, rengi), ayakkabı. Tarif seçtiklerinize göre kendiliğinden yazılır. En baştaki <b>🎤 Konuşarak yaz</b>’a dokunup ne istediğinizi söyleyin (ör. “kolyeyi siyah kadife üzerinde göster”), bitince kırmızı düğmeye dokunun; ya da en sondaki <b>✍️ Kendim yazayım</b> ile yazın. Kendi tarifinize “ürünü değiştirme” uyarısı otomatik eklenir.</li>
       <li><b>Fotoğraf + tarifi ChatGPT’ye gönder</b> → listeden <b>ChatGPT</b>’yi seçin → gönderin.</li>
       <li>Çıkan görseli telefona kaydedin.</li>
       <li>Jale Mezat’a dönüp <b>Hazır görseli bu ürüne ekle</b> → kaydettiğiniz görseli seçin.</li></ol>
@@ -328,6 +332,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
   <div class="code" id="cKod"></div>
   <h3>Sahne</h3>
   <div class="chips" id="cSahne"></div>
+  <div id="cManken" class="hidden"></div>
   <label>Tarif (ChatGPT'ye yapıştırılacak)</label>
   <textarea id="cTarif" style="min-height:130px"></textarea>
   <button class="btn alt" id="cMik" style="margin-top:6px">🎤 Konuşarak yaz</button>
@@ -472,7 +477,7 @@ canvas.out{width:100%;border-radius:12px;background:var(--sage);display:block}
 
 
 <script>
-const SURUM = "1.14.2";
+const SURUM = "1.15.0";
 const OTOMATIK = false; // Instagram otomatik paylaşım (Meta uygulaması kurulunca true yapılır)
 document.getElementById('ver').textContent = 'v' + SURUM;
 
@@ -1173,11 +1178,46 @@ const SAHNELER=[
 ];
 const VARSAYILAN={GIY:'manken',SOF:'masa',SUS:'masa',KOL:'boyun',BIL:'bilek',TAK:'parmak',AYK:'ayakkabi',EVE:'masa',MOB:'oda',HAL:'zemin',KLM:'zemin',ORT:'ortu',CNT:'omuz',ELK:'masa',DGR:'masa'};
 let C={id:null,sahne:'manken'};
+// Manken seçenekleri: Jale dokunarak seçer, tarif cümlesi bunlardan kurulur. Son seçim telefonda hatırlanır.
+const MK_RENK=[['siyah','Siyah'],['beyaz','Beyaz'],['krem','Krem'],['bej','Bej'],['gri','Gri'],['lacivert','Lacivert'],['kahverengi','Kahve'],['kot mavisi','Kot mavisi'],['bordo','Bordo'],['haki','Haki']];
+const MK_PARCA={kot:'kot pantolon',kumas:'kumaş pantolon',deri:'deri pantolon',dizustu:'diz üstü etek',dizalti:'diz altı etek',tisort:'tişört',gomlek:'gömlek',kazak:'kazak'};
+const MK_AYK={topuklu:'topuklu ayakkabı',spor:'beyaz spor ayakkabı',cizme:'uzun topuklu çizme',babet:'babet',klasik:'klasik ayakkabı',bot:'bot'};
+let MK={cins:'kadin',urun:'ust',bos:'bos',alt:'pantolon',pant:'kot',etek:'dizalti',ust:'tisort',renk:'siyah',ayk:'yok',aykRenk:'siyah'};
+try{Object.assign(MK,JSON.parse(localStorage.getItem('jm_manken')||'{}'));}catch(e){}
+function mkDuzelt(){if(MK.cins==='erkek'){MK.alt='pantolon';if(!['yok','klasik','spor','bot'].includes(MK.ayk))MK.ayk='yok';}
+  else if(!['yok','topuklu','spor','cizme','babet'].includes(MK.ayk))MK.ayk='yok';}
+function mkSatirlar(){const s=[['Manken','cins',[['kadin','Kadın'],['erkek','Erkek']]],
+    ['Satılan ürün','urun',[['ust','Üst giyim'],['alt','Alt giyim'],['tam','Elbise · takım']]]];
+  if(MK.urun!=='tam'){s.push([MK.urun==='ust'?'Mankenin altı':'Mankenin üstü','bos',[['bos','Boş kalsın'],['giydir','Giydir']]]);
+    if(MK.bos==='giydir'){
+      if(MK.urun==='ust'){
+        if(MK.cins==='kadin')s.push(['Ne giysin','alt',[['pantolon','Pantolon'],['etek','Etek']]]);
+        if(MK.alt==='pantolon')s.push(['Pantolon','pant',[['kot','Kot'],['kumas','Kumaş'],['deri','Deri']]]);
+        else s.push(['Etek boyu','etek',[['dizustu','Diz üstü'],['dizalti','Diz altı']]]);
+      }else s.push(['Ne giysin','ust',[['tisort','Tişört'],['gomlek','Gömlek'],['kazak','Kazak']]]);
+      s.push(['Rengi','renk',MK_RENK]);}}
+  s.push(['Ayakkabı','ayk',MK.cins==='kadin'?[['yok','Yok'],['topuklu','Topuklu'],['spor','Spor beyaz'],['cizme','Uzun topuklu çizme'],['babet','Babet']]:[['yok','Yok'],['klasik','Klasik'],['spor','Spor beyaz'],['bot','Bot']]]);
+  if(MK.ayk!=='yok'&&MK.ayk!=='spor')s.push(['Ayakkabı rengi','aykRenk',MK_RENK.filter(r=>r[0]!=='kot mavisi'&&r[0]!=='haki')]);
+  return s;}
+function mkCiz(u){mkDuzelt();const el=$('cManken');const s=mkSatirlar();
+  el.innerHTML=s.map(r=>'<label>'+r[0]+'</label><div class="chips" data-mk="'+r[1]+'"></div>').join('');
+  s.forEach(r=>chipSet(el.querySelector('[data-mk="'+r[1]+'"]'),r[2],MK[r[1]],v=>{MK[r[1]]=v;mkDuzelt();
+    try{localStorage.setItem('jm_manken',JSON.stringify(MK));}catch(e){}sahneCiz(u);}));}
+function mkTarif(){mkDuzelt();const ne={ust:'üst giysiyi',alt:'alt giysiyi',tam:'kıyafeti'}[MK.urun];let ek=false;
+  let t='Bu fotoğraftaki '+ne+', sade açık renkli bir butik vitrininde başsız bir '+(MK.cins==='kadin'?'kadın':'erkek')+' vitrin mankeninin üzerinde göster.';
+  if(MK.urun!=='tam'){const yer=MK.urun==='ust'?'alt':'üst';
+    if(MK.bos==='bos')t+=' Mankenin '+yer+' kısmı boş kalsın, oraya başka giysi ekleme.';
+    else{const p=MK_PARCA[MK.urun==='ust'?(MK.alt==='pantolon'?MK.pant:MK.etek):MK.ust];ek=true;
+      t+=' Mankenin '+yer+' kısmına sade, desensiz, '+MK.renk+' bir '+p+' giydir.';}}
+  if(MK.ayk!=='yok'){ek=true;t+=' Mankenin ayağına '+(MK.ayk==='spor'?'':MK.aykRenk+' ')+MK_AYK[MK.ayk]+' giydir; manken boydan, ayakları da görünecek şekilde olsun.';}
+  if(ek)t+=' Eklenen parçalar sade olsun; dikkat satılan üründe kalsın.';
+  return t+' Yumuşak gün ışığı, sade arka plan, dikey 4:5 kadraj.';}
 async function sahneAc(id){C.id=id;const u=await getir(id);C.sahne=VARSAYILAN[u.tur]||'masa';$('cKod').textContent=u.kod+' · '+u.ad;sahneCiz(u);$('dSahne').showModal();}
 const serbest=()=>C.sahne==='ses'||C.sahne==='kendi';
 function sahneCiz(u){if(tanima)tanima.stop();chipSet($('cSahne'),SAHNELER.map(s=>[s[0],s[1]]),C.sahne,k=>{C.sahne=k;sahneCiz(u);
     if(k==='ses')mikDokun();else if(k==='kendi')$('cTarif').focus();});
-  const s=SAHNELER.find(x=>x[0]===C.sahne);$('cTarif').value=serbest()?'':s[2]+' '+KORU;
+  const s=SAHNELER.find(x=>x[0]===C.sahne);const mk=C.sahne==='manken';$('cManken').classList.toggle('hidden',!mk);if(mk)mkCiz(u);
+  $('cTarif').value=serbest()?'':(mk?mkTarif():s[2])+' '+KORU;
   $('cTarif').placeholder=C.sahne==='ses'?'Mikrofona dokunup söyleyin, yazı buraya gelecek…':C.sahne==='kendi'?'ChatGPT’den ne istediğinizi yazın…':'';
   $('cMik').classList.toggle('hidden',!serbest());$('cMikNot').classList.toggle('hidden',C.sahne!=='ses');
   $('cCmp').classList.toggle('hidden',!u.sahne);$('cTamam').classList.toggle('hidden',!u.sahne);if(u.sahne){$('cOrj').src=u.foto;$('cYeni').src=u.sahne;}}
