@@ -17,3 +17,10 @@ Notları oku: durum tablosu, ⏰ bekleyenler, son günlük satırları. Kullanı
 4. **Günlük:** en alta `- YYYY-AA-GG: ...` tek satır; ne yapıldı, sayılar (kaç tane, yüzde).
 5. Notlar uygulamanın içinde görünmez; yalnız repoda durur. Commit'le; push repo kuralına göre (Kur'an Lab'de yalnız "gönder" ile).
 6. Kullanıcı görseldir: notta önce tablo, açıklama altında kısa.
+
+## Çok oturum kontrolü (04.12.2026'da eklendi)
+Aynı repoda aynı gün birden çok oturum çalışabiliyor (ör. masal: üç ayrı sohbet).
+- Başlarken ve commit'ten önce: `git fetch origin` → `git log HEAD..origin/main --oneline`; başka oturumun işi varsa önce `git pull --rebase origin main`.
+- Not dosyasında çakışma çıkarsa **iki tarafı da koru** (günlük satırları silinmez), sonra `git rebase --continue`.
+- Başka oturumun yerelde bıraktığı ("gönder bekliyor") işi bilemezsin: kullanıcıya "başka oturumda bekleyen var mı?" diye sormak yerine notlardaki ⏰ satırlarına bak.
+- Oturum sonunda o gün yapılan her işin tek satırı günlükte olmalı; sohbet kapanınca bilgi yalnız burada kalır.
