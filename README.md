@@ -1,5 +1,7 @@
 # Jale Mezat
 
+> 📋 Kurulum, veri kaynakları, anahtar adları: [KURULUM.md](KURULUM.md) · Tüm uygulamalar: `alper7878/uygulama-sablonu` → UYGULAMALAR.md
+
 Jale'nin Instagram canlı mezatları için telefon uygulaması: ürün fotoğrafı ve kodu (J-GIY-001…), Instagram görseli (gönderi / hikâye), otomatik Instagram paylaşımı, satış defteri ve yedek.
 
 - Canlı adres: https://jale-mezat.vercel.app
