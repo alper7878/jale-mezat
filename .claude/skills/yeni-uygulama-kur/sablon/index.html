@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="{{RENK}}">
+<title>{{AD}}</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--ana:{{RENK}};--bg:#f5f6f4;--kart:#fff;--yazi:#1d2526;--sonuk:#5d6a6b;--cizgi:#e3e7e4;--ok:#2e9e5b;--uyari:#d4a017;--hata:#c0392b;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#121616;--kart:#1c2222;--yazi:#eef2f0;--sonuk:#9aa8a6;--cizgi:#2a3333}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--yazi);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--ana);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;gap:12px}
+header h1{font-size:21px;margin:0;flex:1}
+#surum{font-size:13px;opacity:.85;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px}
+main{padding:18px 16px calc(96px + env(safe-area-inset-bottom));max-width:1100px;margin:0 auto}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:var(--r);padding:16px 18px}
+.kart h2{font-size:19px;margin:0 0 6px}
+.kart p{margin:0;color:var(--sonuk)}
+.sayi{font-size:34px;font-weight:800;color:var(--ana);line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--cizgi)}
+th{color:var(--sonuk);font-weight:600;font-size:15px}
+section[hidden]{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--kart);border-top:1px solid var(--cizgi);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav a{flex:1;text-align:center;color:var(--sonuk);text-decoration:none;font-size:14px;padding:6px 2px;border-radius:12px}
+nav a b{display:block;font-size:22px;line-height:1.2}
+nav a[aria-current="page"]{color:var(--ana);background:color-mix(in srgb,var(--ana) 12%,transparent)}
+</style>
+</head>
+<body>
+<header><h1>{{AD}}</h1><span id="surum">Sürüm {{SURUM}}</span></header>
+<main>
+  <section id="v-ana">
+    <!-- Görsel önce: hesap kutusu / tablo / karşılaştırma; açıklama altında kısa bölümler -->
+    <div class="izgara">
+      <div class="kart"><div class="sayi">0</div><h2>Başlık</h2><p>Kısa açıklama.</p></div>
+      <div class="kart"><div class="sayi">0</div><h2>Başlık</h2><p>Kısa açıklama.</p></div>
+      <div class="kart"><div class="sayi">0</div><h2>Başlık</h2><p>Kısa açıklama.</p></div>
+    </div>
+    <p style="color:var(--sonuk)">{{ACIKLAMA}}</p>
+  </section>
+  <section id="v-hakkinda" hidden>
+    <div class="kart"><h2>Nasıl çalışır?</h2><p>{{ACIKLAMA}}</p></div>
+  </section>
+</main>
+<nav>
+  <a href="#ana" aria-current="page"><b>⌂</b>Ana sayfa</a>
+  <a href="#hakkinda"><b>ⓘ</b>Nasıl çalışır?</a>
+</nav>
+<script>
+/* Basit sayfa geçişi: #ad → <section id="v-ad"> */
+function goster(){const v=(location.hash||'#ana').slice(1);document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));scrollTo(0,0)}
+addEventListener('hashchange',goster);goster();
+</script>
+<script id="yayinDenetim">/* Yeni yayın denetimi: Vercel her yayında __YAYIN__ yerine commit kimliğini yazar (araclar/yayin-damga.mjs). Açık uygulama yeni yayını fark edip kendini bir kez yeniler. */
+(function(){var Y='__YAYIN__';if(Y.slice(0,2)==='__')return;
+function bak(){fetch('yayin.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.id||j.id===Y)return;var k='yayin_yenilendi_'+j.id;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){})}
+bak();document.addEventListener('visibilitychange',function(){if(!document.hidden)bak()})})();
+</script>
+</body>
+</html>

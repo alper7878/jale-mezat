@@ -1,0 +1,5 @@
+{
+  "headers": [{"source": "/(.*)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}],
+  "buildCommand": "node araclar/yayin-damga.mjs index.html",
+  "outputDirectory": "."
+}
