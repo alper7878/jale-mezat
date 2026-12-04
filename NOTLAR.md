@@ -24,3 +24,4 @@
 
 ## Günlük
 - 2026-12-04: Not dosyası oluşturuldu (konuşmalardan derlendi).
+- 2026-12-04: Claude becerileri eklendi (.claude/skills; uygulamada görünmez, .vercelignore): jale-mezat-yayin proje-notlari 
