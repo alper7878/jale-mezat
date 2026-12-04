@@ -14,6 +14,17 @@
 | Kategoriler | Elektronik eklendi; "Askılık" → "Raf" |
 | Manken sahnesi | ChatGPT sahne komutu dokunarak seçilir: kadın/erkek, üst/alt, boş/giydir, renk, ayakkabı |
 
+## Kararlar ve nedenleri (konuşmalardan)
+| Konu | Karar | Neden |
+|---|---|---|
+| Veri | Kayıt ve fotoğraflar Jale'nin telefonunda, "Yedek indir" | Bulut gerekmesin |
+| Instagram | Elle "Paylaş"; otomatik paylaşım yok (önce otomatik seçilmişti) | Otomatik için Facebook hesabı gerekiyor, Jale'de yok; hesap işletme hesabı |
+| 3B (önden+arkadan) | "Eski 3B (deneme)" altına alındı | 03.12: sonuçlar çok kötüydü, ürünler satmıyordu |
+| Yerine | Temiz arka planlı fotoğraf + kaydırmalı Instagram gönderisi | En kolay yol; Jale biraz yaşlı, uygulama basit kalmalı |
+| Sahne | Ürün karmaşık fotoğraftan ayrılıp temiz sahnede (ör. ışıkları açık boş salon); hazır sahneler + Jale'nin ChatGPT'de konuşarak ürettiği sahneler | 02.12 isteği |
+| Manken tarifi | Seçimlere dokununca ChatGPT komutuna eklenir (kadın/erkek, üst/alt, boş/giydir, pantolon/etek, renk, ayakkabı) | 03.12 isteği, v1.15.0 |
+| Kategoriler | Elektronik eklendi; "Askılık" → "Raf" | 03.12 |
+
 ## Kural
 - Her şey en kolay hâliyle, az dokunuşla.
 
